@@ -701,6 +701,7 @@ function syncForm(){
  const checked=new Set(chosenTags());$('#add .tags').innerHTML=chipHTML(checked)
 }
 pref.onclose=syncForm
+pref.onclick=e=>{const b=pref.getBoundingClientRect();if(e.target===pref&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))pref.close()}
 function chipHTML(checked=new Set()){
  return tags.map((s,i)=>local.hidden[2].includes(i)?'':'<button type="button" data-tag="'+i+'" aria-pressed="'+checked.has(i)+'">'+safe(s)+'</button>').join('')
 }
