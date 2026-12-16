@@ -15,17 +15,23 @@ Diario de trading local para Windows x64. Registra una decisión en varias cuent
 
 *Datos de ejemplo.*
 
-## Instalar (lo fácil)
+## Instalar
 
-En [Releases](https://github.com/maurypoter/minic-journal/releases/latest) descarga **Instalar-MINIC-Journal.exe** y ábrelo. Windows puede mostrar «Windows protegió tu PC» porque el instalador no tiene firma: pulsa **Más información → Ejecutar de todas formas**. Si prefieres no correr un .exe de internet, compílalo tú mismo con los pasos de abajo.
+### Modo fácil: instalador
 
-## Instalar desde el código
+1. Descarga **[Instalar-MINIC-Journal.exe](https://github.com/maurypoter/minic-journal/releases/latest/download/Instalar-MINIC-Journal.exe)** (también está en [Releases](https://github.com/maurypoter/minic-journal/releases/latest)).
+2. Ábrelo y acepta. Se crean los accesos en el escritorio y en Inicio.
+3. Si Windows dice «Windows protegió tu PC», pulsa **Más información → Ejecutar de todas formas**. Sale porque el instalador no tiene firma de pago, no porque tenga algo raro.
+
+No pide cuenta, no usa internet y tus datos se quedan en tu PC.
+
+### ¿Seguro que no tiene nada raro?
+
+Todo el código está aquí, abierto: lo puedes leer tú o pasárselo a una IA para que lo revise. La app bloquea cualquier conexión a internet (`main.js`) y solo guarda tus datos en tu perfil de Windows. Si prefieres no usar el .exe, compílalo tú mismo desde el código:
 
 1. Instala [Node.js LTS](https://nodejs.org/es/download) y [Python 3.12 o posterior](https://www.python.org/downloads/windows/). Activa **Add Python to PATH**.
 2. [Descarga el ZIP](https://github.com/maurypoter/minic-journal/archive/refs/heads/main.zip) y extrae la carpeta completa.
-3. Haz doble clic en **INSTALAR.cmd**. Espera la descarga de Electron y la compilación. Acepta el instalador para crear los accesos del escritorio y de Inicio.
-
-Necesitas internet para la compilación inicial. Después el journal funciona sin conexión. El instalador se guarda en `release/Instalar-MINIC-Journal.exe` y no lleva firma de editor.
+3. Haz doble clic en **INSTALAR.cmd**. Espera la descarga de Electron y la compilación, y acepta el instalador.
 
 ## Primer registro
 
