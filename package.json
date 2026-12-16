@@ -1,0 +1,16 @@
+{
+  "name":"minic-journal",
+  "productName":"MINIC Journal",
+  "version":"1.0.0",
+  "private":true,
+  "license":"MIT",
+  "main":"main.js",
+  "scripts":{
+    "start":"electron .",
+    "prepare-runtime":"node -e \"require('electron')\"",
+    "build":"npm run prepare-runtime && python build.py",
+    "test":"python qa/fixtures.py && node qa/test.cjs",
+    "icon":"node icon.cjs"
+  },
+  "devDependencies":{"electron":"45.7.0","playwright-core":"1.66.0"}
+}

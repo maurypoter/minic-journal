@@ -1,0 +1,7 @@
+release/
+qa/
+*.zip
+node_modules/
+ESTADO.md
+*.log
+.env*

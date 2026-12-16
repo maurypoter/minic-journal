@@ -1,0 +1,3 @@
+Trade number,Instrument,Account,Market pos.,Qty,Entry time,Exit time,Profit,Commission
+1,MNQ 12-26,Sim101,Long,2,12/10/2026 9:35:00 AM,12/10/2026 9:50:15 AM,"$1,020.50",$4
+2,ES 12-26,Sim101,Short,1,12/11/2026 10:12:30 AM,12/11/2026 10:14:10 AM,($120.50),$4
