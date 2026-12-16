@@ -6,6 +6,19 @@ Diario de trading local para Windows x64. Registra una decisión en varias cuent
 
 ![Resumen con operaciones de ejemplo](resumen.png)
 
+## Así se usa
+
+| Registrar un trade | Importar de ATAS o NinjaTrader | Revisar tu disciplina |
+|---|---|---|
+| ![Formulario para registrar un trade](capturas/registrar.jpg) | ![Vista previa de la importación](capturas/importar.jpg) | ![Revisión semanal de disciplina](capturas/disciplina.jpg) |
+| Resultado en USD o R, modelo, confluencias, notas y captura con Ctrl + V. | Revisas cada fila, el neto y la zona horaria antes de confirmar. | Semana, sistema, frecuencia y simulador. |
+
+*Datos de ejemplo.*
+
+## Instalar (lo fácil)
+
+En [Releases](https://github.com/maurypoter/minic-journal/releases/latest) descarga **Instalar-MINIC-Journal.exe** y ábrelo. Windows puede mostrar «Windows protegió tu PC» porque el instalador no tiene firma: pulsa **Más información → Ejecutar de todas formas**. Si prefieres no correr un .exe de internet, compílalo tú mismo con los pasos de abajo.
+
 ## Instalar desde el código
 
 1. Instala [Node.js LTS](https://nodejs.org/es/download) y [Python 3.12 o posterior](https://www.python.org/downloads/windows/). Activa **Add Python to PATH**.
