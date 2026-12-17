@@ -13,6 +13,11 @@ Diario de trading local para Windows x64. Registra una decisión en varias cuent
 | ![Formulario para registrar un trade](capturas/registrar.jpg) | ![Vista previa de la importación](capturas/importar.jpg) | ![Revisión semanal de disciplina](capturas/disciplina.jpg) |
 | Resultado en USD o R, modelo, confluencias, notas y captura con Ctrl + V. | Revisas cada fila, el neto y la zona horaria antes de confirmar. | Semana, sistema, frecuencia y simulador. |
 
+| Compartir un trade | Usar con tu IA | |
+|---|---|---|
+| ![Tarjeta para compartir un trade](capturas/compartir.jpg) | ![Apartado para conectar tu IA](capturas/ia.jpg) | |
+| Elige qué incluir y pégalo en Discord o WhatsApp. | Tu IA registra y completa trades leyendo las instrucciones. | |
+
 *Datos de ejemplo.*
 
 ## Instalar
@@ -23,11 +28,11 @@ Diario de trading local para Windows x64. Registra una decisión en varias cuent
 2. Ábrelo y acepta. Se crean los accesos en el escritorio y en Inicio.
 3. Si Windows dice «Windows protegió tu PC», pulsa **Más información → Ejecutar de todas formas**. Sale porque el instalador no tiene firma de pago, no porque tenga algo raro.
 
-No pide cuenta, no usa internet y tus datos se quedan en tu PC.
+No pide cuenta y tus datos se quedan en tu PC. Solo se conecta a internet cuando tú pulsas **Buscar actualización**.
 
 ### ¿Seguro que no tiene nada raro?
 
-Todo el código está aquí, abierto: lo puedes leer tú o pasárselo a una IA para que lo revise. La app bloquea cualquier conexión a internet (`main.js`) y solo guarda tus datos en tu perfil de Windows. Si prefieres no usar el .exe, compílalo tú mismo desde el código:
+Todo el código está aquí, abierto: lo puedes leer tú o pasárselo a una IA para que lo revise. La app bloquea cualquier conexión a internet salvo la búsqueda de actualizaciones que tú pidas (`main.js`) y solo guarda tus datos en `Documentos\MINIC Journal`. Si prefieres no usar el .exe, compílalo tú mismo desde el código:
 
 1. Instala [Node.js LTS](https://nodejs.org/es/download) y [Python 3.12 o posterior](https://www.python.org/downloads/windows/). Activa **Add Python to PATH**.
 2. [Descarga el ZIP](https://github.com/maurypoter/minic-journal/archive/refs/heads/main.zip) y extrae la carpeta completa.
@@ -37,7 +42,30 @@ Todo el código está aquí, abierto: lo puedes leer tú o pasárselo a una IA p
 
 En **Cuentas** configura el riesgo habitual. Después elige **Registrar trade** o **Operaciones → Importar**. Verifica la zona horaria, el riesgo y el neto antes de confirmar. Consulta la [guía de importación y respaldos](LEEME.md). Los importadores se probaron con datos sintéticos. Compara tu primera carga con el reporte original.
 
-Tus operaciones y capturas se guardan en tu perfil de Windows, fuera del repositorio. Exporta un JSON desde **Respaldos** antes de cambiar de equipo. Los datos locales y las copias no están cifrados.
+## Dónde quedan tus datos
+
+Todo está en **`Documentos\MINIC Journal`**: `journal.json` (tus trades, cuentas y catálogos), `capturas\` (imágenes) y `respaldos\` (copias automáticas). Copia esa carpeta para cambiar de equipo. No está cifrada.
+
+## Conectar tu IA
+
+Puedes registrar y completar trades hablando con tu IA, siempre que sea una que corra en tu PC y pueda abrir archivos: Claude, Codex, ChatGPT de escritorio, OpenCode, Cursor, etc.
+
+1. En la app abre **Para IA → Copiar mensaje**.
+2. Pégaselo a tu IA. Le dice que lea **`Documentos\MINIC Journal\INSTRUCCIONES-IA.md`**: ahí está dónde vive cada cosa, cómo llenar cada campo y qué preguntarte.
+3. Pídele, por ejemplo: «Registra mi trade de hoy, NQ long a las 9:36, +2R, la captura está en el escritorio». Te pregunta lo que falte (cuenta, modelo, confluencias…), lo guarda y la app se actualiza sola.
+
+Cada cambio queda en `respaldos`. Si la IA deja algo mal escrito, la app lo aparta y vuelve a la última versión buena. Puedes leer las mismas instrucciones aquí: [INSTRUCCIONES-IA.md](INSTRUCCIONES-IA.md).
+
+## Compartir un trade
+
+Abre el trade → **Compartir**. Siempre van la captura, el activo, Long/Short, la fecha y el resultado en R. Tú eliges si añadir confluencias, notas, modelo, escenario, ejecución o dólares.
+
+- **Copiar todo / Copiar imagen / Copiar texto**: pégalo con Ctrl + V en Discord, WhatsApp, etc.
+- **Guardar para importar (.minic)**: archivo con todo el trade. Quien lo reciba lo abre en **Importar → Abrir trade compartido** y elige en qué cuenta guardarlo (mejor una aparte, por ejemplo «Alumnos», para no mezclarlo con sus estadísticas).
+
+## Actualizar
+
+Pulsa **Buscar actualización** abajo en la app: si hay versión nueva, la descarga, comprueba que coincida con la publicada aquí y la instala. Tus datos se conservan. También puedes bajar el instalador de nuevo y abrirlo encima.
 
 ## Modificar la aplicación
 

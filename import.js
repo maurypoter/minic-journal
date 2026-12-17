@@ -105,7 +105,8 @@ function stamp(raw,time,order,zone){
 }
 
 function startImport(){
- popup('Importar operaciones','<p>Una fila por operación cerrada, en USD.</p><p><b>ATAS</b> · Statistics → Export statistics → XLSX con hoja Journal.</p><p><b>NinjaTrader 8</b> · Trade Performance → Trades → Export → CSV. Usa valores monetarios.</p><input type="file" id="source" hidden accept=".csv,.xlsx,.tsv,.txt"><button class="primary" onclick="document.getElementById(\'source\').click()">Elegir Excel o CSV</button><p class="quiet" id="progress">El archivo se procesa en este equipo.</p>')
+ popup('Importar operaciones','<p>Una fila por operación cerrada, en USD.</p><p><b>ATAS</b> · Statistics → Export statistics → XLSX con hoja Journal.</p><p><b>NinjaTrader 8</b> · Trade Performance → Trades → Export → CSV. Usa valores monetarios.</p><input type="file" id="source" hidden accept=".csv,.xlsx,.tsv,.txt"><button class="primary" onclick="document.getElementById(\'source\').click()">Elegir Excel o CSV</button><p class="quiet" id="progress">El archivo se procesa en este equipo.</p><p style="margin-top:18px"><b>Trade compartido</b> · un archivo .minic que te mandó otro usuario de MINIC Journal (Compartir → Guardar para importar).</p><input type="file" id="sharedFile" hidden accept=".minic"><button class="border" onclick="document.getElementById(\'sharedFile\').click()">Abrir trade compartido (.minic)</button>')
+ $('#sharedFile').onchange=e=>{const f=e.target.files[0];if(f)openShared(f)}
  $('#source').onchange=async e=>{
   const f=e.target.files[0]
   if(!f)return

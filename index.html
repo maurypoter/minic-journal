@@ -252,7 +252,7 @@ html{scrollbar-width:thin;scrollbar-color:#85858a55 transparent}
 <div class="bar"><div class="row"><h1 id="title"></h1><button id="account" onclick="accounts()" title="Mis cuentas"></button><div class="switch" id="mode"></div></div><div class="tools"><div class="switch" id="ranges"></div><button class="primary" onclick="tradeForm()"><i data-i="plus"></i>Registrar trade</button></div></div>
 <div id="metrics"></div>
 <div class="grid" id="view"></div>
-<footer class="row"><span>MINIC Journal · Local</span><button id="backup" onclick="backups()">Respaldos</button><button onclick="startImport()">Importar</button>
+<footer class="row"><span id="ver">MINIC Journal · Local</span><button id="backup" onclick="backups()">Respaldos</button><button onclick="checkUpdates()">Buscar actualización</button><button onclick="startImport()">Importar</button>
 </footer>
 </main><dialog id="preferences"></dialog><dialog id="modal"></dialog><div id="toast" hidden></div>
 <script>
@@ -1061,7 +1061,7 @@ function group(i,s){listing((s?scenarios:setups)[i],rows.filter(t=>(s?t.sc:t.k)=
 function detail(id){
  let t=all.find(t=>t.id===id)
  popup(t.sym+' · '+t.side,'<div class="row"><small>'+dateLabel(t.date)+' · '+t.time+' NY</small><h1 class="'+sign(t.r)+'">'+fmt(value(t))+'</h1></div>'+(t.image?'<img class="preview shot" alt="Captura del trade" title="Clic para ver en grande">':'')+[['Modelo',setups[t.k]],['Escenario',scenarios[t.sc]],['Riesgo inicial',money(t.risk).replace('+','')],['Resultado neto',money(cash(t))+' · '+num(t.r)+'R']].map(([s,v])=>'<div class="row item">'+s+'<strong>'+safe(v)+'</strong></div>').join('') +tradeBreakdown(t)+'<div class="tags">'+tagNames(t).map(s=>'<span class="tag">'+safe(s)+'</span>').join('')+'</div><p class="txt">'+safe(t.note)+'</p>')
- modal.insertAdjacentHTML('beforeend','<div class="row"><button class="border" onclick="tradeForm('+id+')">Editar operación</button><button class="neg" onclick="removeTrade('+id+')">Eliminar</button></div>')
+ modal.insertAdjacentHTML('beforeend','<div class="row"><button class="border" onclick="share('+id+')">Compartir</button><button class="border" onclick="tradeForm('+id+')">Editar operación</button><button class="neg" onclick="removeTrade('+id+')">Eliminar</button></div>')
  if(t.image){const im=$('.preview');im.src=t.image;im.onclick=()=>{const z=document.createElement('dialog');z.className='zoom';z.innerHTML='<img alt="Captura del trade">';z.firstChild.src=t.image;z.onclick=()=>z.close();z.onclose=()=>z.remove();document.body.append(z);z.showModal()}}
  $('#review').onchange=reviewToggle;reviewToggle()
  $('#saveReview').onclick=()=>{local.reviews[id]=+$('#review').value;local.reasons[id]=local.reviews[id]===2?$('#reason').value.trim():'';saveSettings();render();modal.close();toast('Evaluación actualizada')}
@@ -1196,14 +1196,129 @@ function plan(){
  popup('Premarket · '+current().name,'<p>15 de diciembre · '+(mode?'Backtest':'Real')+'<br>Si ya operaste, puedes registrar el trade directamente.</p><form class="fields"><label class="wide">Escenarios y niveles<textarea rows="7" name="notes" placeholder="01 · Si vuelve al borde del perfil…">'+safe(local.plans[key])+'</textarea></label><button class="wide primary">Guardar plan</button></form>')
  $('dialog form').onsubmit=e=>{e.preventDefault();local.plans[key]=$('dialog textarea').value;let ok=persist();modal.close();toast(ok?'Plan guardado':'Solo en esta sesión')}
 }
-function ai(){
- let doc=['Analiza este diario de MINIC. Separa resultados, ejecución y disciplina. Usa solo los datos adjuntos. Indica tamaño de muestra y cita fechas de los trades. Calcula R media por modelo y R fuera de plan. Señala qué no se puede concluir. Termina con una pregunta de revisión.','Cada fila es una decisión en el ámbito seleccionado. Para varias ejecuciones, R = suma de netos dividida por suma de riesgos iniciales. Sin revisar no equivale a mala disciplina. Los escenarios y las confluencias son etiquetas personalizadas. No asumas que fue un error.','Modo: '+(mode?'Backtest':'Real')+' · '+(weekly()?weekText(weekStart):range?range+' días':'Todo')+' · '+rows.length+' decisiones. Hora de Nueva York.','Fecha | Hora | Activo | Lado | Modelo | Escenario | Confluencias | Disciplina | Error principal | Ejecuciones | R neta',...rows.map(t=>[t.date,t.time,t.sym,t.side,setups[t.k],scenarios[t.sc],tagNames(t).join(', ')||'—',reviewLabels[t.review],t.review===2?reasonOf(t):'—',t.legs.length,Number(t.r.toFixed(4))].join(' | '))].join('\n')
- popup('Preparar documento para IA','<p>Incluye las instrucciones y las operaciones del periodo seleccionado. Las capturas, notas, planes y dólares se quedan fuera. Tú eliges dónde compartirlo.</p><textarea id="doc" readonly rows="10"></textarea><div class="row" style="margin-top:14px">'+btn('Descargar .txt','downloadDoc()')+'<button class="primary" id="copy">'+icon('copy')+'Copiar todo</button></div>')
- $('#doc').value=doc;$('#copy').onclick=async()=>{let el=$('#doc');el.select();try{await navigator.clipboard.writeText(el.value);$('#copy').textContent='Copiado'}catch{$('#copy').textContent=document.execCommand('copy')?'Copiado':'Pulsa Ctrl + C'}}
+function analysisDoc(){
+ return ['Analiza este diario de MINIC. Separa resultados, ejecución y disciplina. Usa solo los datos adjuntos. Indica tamaño de muestra y cita fechas de los trades. Calcula R media por modelo y R fuera de plan. Señala qué no se puede concluir. Termina con una pregunta de revisión.','Cada fila es una decisión en el ámbito seleccionado. Para varias ejecuciones, R = suma de netos dividida por suma de riesgos iniciales. Sin revisar no equivale a mala disciplina. Los escenarios y las confluencias son etiquetas personalizadas. No asumas que fue un error.','Modo: '+(mode?'Backtest':'Real')+' · '+(weekly()?weekText(weekStart):range?range+' días':'Todo')+' · '+rows.length+' decisiones. Hora de Nueva York.','Fecha | Hora | Activo | Lado | Modelo | Escenario | Confluencias | Disciplina | Error principal | Ejecuciones | R neta',...rows.map(t=>[t.date,t.time,t.sym,t.side,setups[t.k],scenarios[t.sc],tagNames(t).join(', ')||'—',reviewLabels[t.review],t.review===2?reasonOf(t):'—',t.legs.length,Number(t.r.toFixed(4))].join(' | '))].join('\n')
 }
 function downloadDoc(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#doc').value],{type:'text/plain;charset=utf-8'}));a.download='MINIC-revision.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 
+// ── Usar con IA ── la IA lee INSTRUCCIONES-IA.md en la carpeta de datos y edita journal.json.
+function copyText(text,button){const ok=disk('clip',JSON.stringify({text}));if(button)button.textContent=ok?'Copiado':'Selecciona y pulsa Ctrl + C'}
+const aiMessage=()=>'Lee el archivo "'+disk('folder')+'\\INSTRUCCIONES-IA.md" y sigue esas instrucciones para ayudarme con mi journal de trading.'
+function ai(){
+ popup('Usar con IA','<h3>Que tu IA registre y edite tus trades</h3><p>Sirve cualquier IA que corra en tu computadora y pueda abrir archivos: Claude, Codex, ChatGPT de escritorio, OpenCode, Cursor… Copia este mensaje y pégaselo. Después pídele, por ejemplo, «registra mi trade de hoy, la captura está en el escritorio»: te preguntará lo que falte.</p><textarea id="aimsg" readonly rows="4"></textarea><div class="row" style="margin-top:10px"><button class="border" onclick="openFolder()">Ver carpeta</button><button class="primary" id="copyMsg">'+icon('copy')+'Copiar mensaje</button></div><p class="quiet">La IA puede ver y cambiar todo tu journal, incluidos los dólares. Cada cambio queda en Respaldos y la app se actualiza sola.</p><h3 style="margin-top:22px">Copiar para analizar</h3><p>Para IAs en el navegador (ChatGPT, claude.ai…). Incluye instrucciones y las operaciones del periodo seleccionado. Capturas, notas, planes y dólares se quedan fuera.</p><textarea id="doc" readonly rows="6"></textarea><div class="row" style="margin-top:14px">'+btn('Descargar .txt','downloadDoc()')+'<button class="primary" id="copy">'+icon('copy')+'Copiar todo</button></div>')
+ $('#aimsg').value=aiMessage();$('#copyMsg').onclick=e=>copyText($('#aimsg').value,e.currentTarget)
+ $('#doc').value=analysisDoc();$('#copy').onclick=e=>copyText($('#doc').value,e.currentTarget)
+}
+function openFolder(){if(!disk('open-folder'))alert('Tu journal está en:\n'+disk('folder'))}
+
+// ── Compartir trade ── tarjeta (imagen) + texto, con casillas; .minic lleva todo para importarlo en otro journal.
+const shareFields=[['conf','Confluencias',1],['note','Notas',1],['model','Modelo',0],['scenario','Escenario',0],['review','Ejecución',0],['usd','Dólares',0]]
+function shareOpts(){let o={};try{o=JSON.parse(localStorage.getItem('minic-share')||'{}')}catch{};return Object.fromEntries(shareFields.map(([k,,d])=>[k,o[k]??!!d]))}
+function shareLines(t,o){
+ const lines=[]
+ if(o.model)lines.push(['Modelo',setups[t.k]])
+ if(o.scenario)lines.push(['Escenario',scenarios[t.sc]])
+ if(o.conf&&tagNames(t).length)lines.push(['Confluencias',tagNames(t).join(', ')])
+ if(o.review)lines.push(['Ejecución',reviewLabels[t.review]+(t.review===2?' · '+reasonOf(t):'')])
+ if(o.note&&t.note?.trim())lines.push(['Nota',t.note.trim()])
+ return lines
+}
+const shareResult=(t,o)=>(t.r>=0?'+':'−')+Math.abs(t.r).toFixed(2)+'R'+(o.usd?' · '+money(t.net):'')
+function shareText(t,o){return [t.sym+' · '+t.side+' · '+shareResult(t,o),dateLabel(t.date)+' · '+t.time+' NY',...shareLines(t,o).map(([k,v])=>k+': '+v)].join('\n')}
+async function shareCard(t,o){
+ await document.fonts.load('600 40px Inter')
+ const W=1080,P=56,c=document.createElement('canvas'),x=c.getContext('2d')
+ let img=null
+ if(t.image){img=new Image();img.src=t.image;await img.decode().catch(()=>img=null)}
+ const iw=W-2*P,ih=img?Math.min(Math.round(img.height*iw/img.width),1100):0
+ const wrap=(text,font,max)=>{x.font=font;const out=[];for(const para of String(text).split('\n')){let line='';for(const w of para.split(' ')){const test=line?line+' '+w:w;if(x.measureText(test).width>max&&line){out.push(line);line=w}else line=test}out.push(line)}return out}
+ const rows=shareLines(t,o).map(([k,v])=>[k,wrap(v,'500 30px Inter',iw)])
+ const H=P+60+44+30+(img?ih+40:0)+rows.reduce((s,[,l])=>s+34+l.length*42+18,0)+70
+ c.width=W;c.height=H
+ x.fillStyle='#100b0d';x.fillRect(0,0,W,H)
+ const g=x.createRadialGradient(W,0,0,W,0,W*.9);g.addColorStop(0,'#d4233555');g.addColorStop(1,'#d4233500');x.fillStyle=g;x.fillRect(0,0,W,H)
+ let y=P+48
+ x.fillStyle='#fff';x.font='700 52px Inter';x.textBaseline='alphabetic';x.fillText(t.sym+' · '+t.side,P,y)
+ x.fillStyle=t.r>=0?'#4fd1a5':'#ff6b7a';x.font='700 52px Inter';x.textAlign='right';x.fillText(shareResult(t,o),W-P,y);x.textAlign='left'
+ y+=48;x.fillStyle='#b9b0b3';x.font='500 28px Inter';x.fillText(dateLabel(t.date)+' · '+t.time+' NY',P,y)
+ y+=36
+ if(img){x.save();x.beginPath();x.roundRect(P,y,iw,ih,18);x.clip();x.fillStyle='#000';x.fillRect(P,y,iw,ih);const s=Math.min(iw/img.width,ih/img.height),dw=img.width*s,dh=img.height*s;x.drawImage(img,P+(iw-dw)/2,y+(ih-dh)/2,dw,dh);x.restore();y+=ih+40}
+ for(const [k,l] of rows){x.fillStyle='#8f8589';x.font='600 24px Inter';x.fillText(k.toUpperCase(),P,y+24);y+=34;x.fillStyle='#fff';x.font='500 30px Inter';for(const s of l){y+=42;x.fillText(s,P,y-8)}y+=18}
+ x.fillStyle='#8f8589';x.font='600 24px Inter';x.fillText('MINIC Journal',P,H-36)
+ return c.toDataURL('image/png')
+}
+async function share(id){
+ const t=all.find(t=>t.id===id);if(!t)return
+ const o=shareOpts()
+ popup('Compartir trade','<p>Siempre van la captura, el activo, la dirección, la fecha y el resultado en R. Elige qué más incluir.</p><div id="shareOpts" style="display:flex;flex-wrap:wrap;gap:10px 18px;margin:6px 0 14px">'+shareFields.map(([k,label])=>'<label class="toggle"><input type="checkbox" data-k="'+k+'" '+(o[k]?'checked':'')+'>'+label+'</label>').join('')+'</div><img class="preview shot" id="sharePreview" alt="Vista previa de la tarjeta"><div class="chooseRow"><button class="primary" id="copyAll">'+icon('copy')+'Copiar todo</button><button id="copyImg">Copiar imagen</button><button id="copyTxt">Copiar texto</button></div><button class="border" id="saveMinic" style="margin-top:10px;width:100%">Guardar para importar (.minic)</button><p class="quiet">Copiar todo = imagen y texto. Pégalo con Ctrl + V en Discord, WhatsApp, etc. El .minic lleva todo (captura, modelo, notas, dólares) para abrirlo en otro MINIC Journal.</p>')
+ let png=''
+ const refresh=async()=>{const now=shareOpts();png=await shareCard(t,now);$('#sharePreview').src=png}
+ $('#shareOpts').onchange=e=>{const cur=shareOpts();cur[e.target.dataset.k]=e.target.checked;localStorage.setItem('minic-share',JSON.stringify(cur));refresh()}
+ const done=(b,ok)=>{const old=b.textContent;b.textContent=ok?'Copiado':'No se pudo copiar';setTimeout(()=>b.textContent=old,1600)}
+ $('#copyAll').onclick=e=>done(e.currentTarget,disk('clip',JSON.stringify({png,text:shareText(t,shareOpts())})))
+ $('#copyImg').onclick=e=>done(e.currentTarget,disk('clip',JSON.stringify({png})))
+ $('#copyTxt').onclick=e=>done(e.currentTarget,disk('clip',JSON.stringify({text:shareText(t,shareOpts())})))
+ $('#saveMinic').onclick=()=>saveMinic(t)
+ await refresh()
+}
+function saveMinic(t){
+ const entry={format:'MINIC-trade-v1',created:new Date().toISOString(),trade:{date:t.date,time:t.time,seconds:t.seconds||'00',sym:t.sym,side:t.side,risk:t.risk,net:t.net,r:Number(t.r.toFixed(4)),model:setups[t.k],scenario:scenarios[t.sc],confluences:tagNames(t),review:t.review,reason:t.review===2?reasonOf(t):'',note:t.note||'',image:t.image||''}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(entry)],{type:'application/json'}))
+ a.download=(t.date+'_'+t.sym+'_'+t.time.replace(':','')).replace(/[^A-Za-z0-9_-]+/g,'_')+'.minic';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+// Abre un .minic: el trade entra a la cuenta que elijas (mejor una aparte para no mezclarlo con tus estadísticas).
+async function openShared(f){
+ let s
+ try{
+  const e=JSON.parse(await f.text());s=e.trade
+  if(e.format!=='MINIC-trade-v1'||!s||!/^\d{4}-\d\d-\d\d$/.test(s.date)||!/^\d\d:\d\d$/.test(s.time)||!['Long','Short'].includes(s.side)||!(+s.risk>0)||!Number.isFinite(+s.net))throw Error()
+ }catch{alert('El archivo no es un trade compartido válido de MINIC Journal.');return}
+ const list=books()
+ popup('Importar trade compartido','<p><b>'+safe(s.sym)+' · '+s.side+'</b> · '+safe(dateLabel(s.date))+' · '+s.time+' NY · '+num(s.net/s.risk)+'R</p><form class="fields"><label class="wide">¿A qué '+(mode?'sesión':'cuenta')+' lo agrego?<select id="sharedDest">'+list.map((a,i)=>'<option value="'+i+'">'+safe(a.name)+'</option>').join('')+'<option value="new">+ Crear '+(mode?'sesión':'cuenta')+' nueva</option></select></label><label class="wide" id="newWrap" hidden>Nombre<input id="newName" maxlength="38" value="Compartidos"></label><p class="quiet wide">Consejo: usa una cuenta aparte (por ejemplo «Alumnos») para que no se mezcle con tus estadísticas.</p><button class="primary wide">Importar</button></form>')
+ $('#sharedDest').onchange=e=>$('#newWrap').hidden=e.target.value!=='new'
+ $('dialog form').onsubmit=e=>{
+  e.preventDefault()
+  let dest=$('#sharedDest').value
+  if(dest==='new'){const name=$('#newName').value.trim()||'Compartidos';const found=list.findIndex(a=>a.name.toLowerCase()===name.toLowerCase());dest=found>=0?found:list.push(mode?{name,risk:+s.risk,hypothesis:''}:{name,risk:+s.risk})-1}
+  dest=+dest
+  const k=setups.indexOf(s.model),sc=scenarios.indexOf(s.scenario),conf=(s.confluences||[]).map(n=>tags.indexOf(n))
+  const extra=[k<0&&s.model?'Modelo: '+s.model:'',sc<0&&s.scenario?'Escenario: '+s.scenario:'',conf.some(i=>i<0)?'Confluencias: '+s.confluences.filter((_,i)=>conf[i]<0).join(', '):'',s.reason?'Error: '+s.reason:''].filter(Boolean).join(' · ')
+  const image=typeof s.image==='string'&&/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(s.image)?s.image:''
+  const sourceKey='minic:'+s.date+'|'+s.time+'|'+s.seconds+'|'+s.sym+'|'+s.side+'|'+s.net+'|'+dest
+  if(local.trades.some(t=>t.sourceKey===sourceKey&&t.mode===mode)){alert('Ese trade ya está en esa cuenta.');return}
+  local.trades.push({sourceKey,id:Date.now(),date:s.date,time:s.time,seconds:/^\d\d$/.test(s.seconds)?s.seconds:'00',sym:String(s.sym).toUpperCase().replace(/[^A-Z0-9._ /@+-]/g,'').slice(0,40)||'SIN',side:s.side,mode,note:[s.note||'',extra?'[Compartido] '+extra:''].filter(Boolean).join('\n'),review:0,k:k<0?4:k,sc:sc<0?4:sc,ids:conf.filter(i=>i>=0),image,executions:[{account:dest,risk:+s.risk,net:+s.net}]})
+  const ok=persist();modal.close();view.current=dest;month=monthOf(s.date);range=0;go(1);toast(ok?'Trade compartido importado':'Solo en esta sesión')
+ }
+}
+
+// ── Actualizaciones ── solo se conecta a GitHub cuando pulsas el botón.
+async function checkUpdates(){
+ popup('Actualizaciones','<p id="upd">Buscando en GitHub…</p>')
+ try{
+  const r=await updates.check()
+  if(!r.available){$('#upd').textContent='Tienes la versión más reciente ('+r.current+').';return}
+  $('#upd').outerHTML='<p>Hay una versión nueva: <b>'+safe(r.latest)+'</b> (tienes '+safe(r.current)+').</p><pre class="txt" style="white-space:pre-wrap;max-height:200px;overflow:auto">'+safe(r.notes)+'</pre><p class="quiet">Se descarga, se comprueba y se instala. El journal se cierra y se vuelve a abrir. Tus datos se conservan.</p><button class="primary" id="doUpdate" style="width:100%">Descargar e instalar</button><p class="quiet" id="updState"></p>'
+  $('#doUpdate').onclick=async e=>{e.currentTarget.disabled=true;$('#updState').textContent='Descargando…';try{await updates.install();$('#updState').textContent='Instalando…'}catch(err){$('#updState').textContent=String(err.message||err).replace(/^Error invoking remote method '[^']+': (Error: )?/,'');e.currentTarget.disabled=false}}
+ }catch{$('#upd').textContent='No se pudo conectar con GitHub. Revisa tu internet o descarga el instalador desde github.com/maurypoter/minic-journal.'}
+}
+journalEvents.progress(p=>{const el=$('#updState');if(el)el.textContent='Descargando… '+Math.round(p*100)+'%'})
+
+// ── Cambios hechos fuera de la app (tu IA) ── se recarga sola; si hay una ventana abierta, espera a que la cierres.
+let pendingExternal=null
+journalEvents.changed(info=>{
+ if(info.error)alert('Tu IA dejó journal.json con un error de formato. Ese archivo quedó en la carpeta respaldos y volvió la última versión buena.')
+ const apply=()=>{sessionStorage.setItem('minic-note',info.error?'':'Tu IA actualizó el journal');location.reload()}
+ if(modal.open||pref.open){pendingExternal=apply;toast('Tu IA cambió el journal. Se aplica al cerrar esta ventana.')}else apply()
+})
+for(const d of [modal,pref])d.addEventListener('close',()=>{if(pendingExternal&&!modal.open&&!pref.open){const f=pendingExternal;pendingExternal=null;f()}})
+
 modal.onclick=e=>{const b=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))modal.close()}
+$('#ver').textContent='MINIC Journal · v'+disk('version')
+if(saved){
+ try{validateBackup({format:'MINIC-v1',created:new Date().toISOString(),data:local});sessionStorage.removeItem('minic-fix')}
+ catch{if(!sessionStorage.getItem('minic-fix')){sessionStorage.setItem('minic-fix','1');disk('reject');alert('journal.json tiene datos que la app no entiende (quizá una edición de tu IA). Ese archivo quedó en la carpeta respaldos y volvió la última versión buena.');location.reload();throw Error('Recargando')}else{document.body.textContent='No se pudo abrir journal.json. Revisa la carpeta respaldos en '+disk('folder');throw Error('Datos inválidos')}}
+}
 render()
 if(!saved)persist()
+{const n=sessionStorage.getItem('minic-note');if(n){sessionStorage.removeItem('minic-note');persist();toast(n)}}
 </script><script src="import.js"></script></body></html>

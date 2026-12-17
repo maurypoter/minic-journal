@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Instalar MINIC Journal")]
 [assembly: AssemblyProduct("MINIC Journal")]
-[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 class Setup {
  const string Name="MINIC Journal";
  static string Special(Environment.SpecialFolder f){return Environment.GetFolderPath(f);}
@@ -39,7 +39,8 @@ class Setup {
      var p=Path.GetFullPath(Path.Combine(dest,entry.FullName));
      if(!p.StartsWith(dest+Path.DirectorySeparatorChar))throw new IOException();
      Directory.CreateDirectory(Path.GetDirectoryName(p));
-     entry.ExtractToFile(p,true);
+     // Al actualizar desde la app, el journal tarda unos segundos en cerrarse: reintenta.
+     for(int i=0;;i++){try{entry.ExtractToFile(p,true);break;}catch(IOException){if(i>=60)throw;System.Threading.Thread.Sleep(500);}}
     }
    }
    string exe=Path.Combine(dest,Name+".exe");
