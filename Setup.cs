@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Instalar MINIC Journal")]
 [assembly: AssemblyProduct("MINIC Journal")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 class Setup {
  const string Name="MINIC Journal";
  static string Special(Environment.SpecialFolder f){return Environment.GetFolderPath(f);}

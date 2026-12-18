@@ -6,6 +6,34 @@ Diario de trading local para Windows x64. Registra una decisión en varias cuent
 
 ![Resumen con operaciones de ejemplo](resumen.png)
 
+## Novedades 1.2
+
+### Compartir trade, renovado
+Abre un trade (o el resumen del día) → **Compartir**. Ahora es un estudio para armar tu tarjeta:
+
+- **Elige la imagen**: la de la **entrada**, la del **cierre**, o **otra captura** (elegir archivo o pegar con Ctrl + V).
+- **Elige el fondo**: galería de fondos, o **sube el tuyo**. Guarda tus diseños favoritos (☆) para reusarlos.
+- **Formato**: compacto, cuadrado, vertical 4:5 o **historia 9:16**. Ajusta altura, zoom, encuadre, oscuridad, tamaño del resultado, esquinas y una firma opcional.
+- **Qué mostrar**: confluencias, notas, modelo, escenario, ejecución o dólares. Luego **Copiar imagen**, **Guardar PNG**, Copiar todo o Copiar texto.
+- **Enviar a otro journal**: el archivo .minic sigue incluyendo todo el trade.
+
+| Estudio para compartir | Elegir fondo |
+|---|---|
+| ![Estudio para compartir un trade](capturas/compartir.jpg) | ![Galería de fondos](capturas/fondos.jpg) |
+
+### También nuevo
+- **Cuentas con saldo**: balance inicial, depósitos y retiros, saldo total y **evolución del capital**; reglas de fondeo con drawdown estático, por cierres o fin de día.
+- **Resumen configurable**: ordena los bloques, elige tres métricas, rango de fechas propio («…») y pasa el cursor por un día para ver sus trades.
+- **Análisis → Ejecución**: por hora, orden, resultado anterior, confluencias y calificación. Búsqueda en Operaciones.
+- **Secciones opcionales** (Ajustes → Secciones): plan del día con escenarios, sentimientos y datos de pantalla.
+- **Apariencia**: temas (clásico, glass, sólido, midnight, graphite, OLED) y fondos.
+- **Deshacer** ediciones o borrados durante 10 s, **Actividad externa** para ver y revertir lo que cambió tu IA, y el ícono de MINIC en la barra de Windows.
+- Tu IA ahora también puede gestionar cuentas, movimientos, planes y ajustes (ver [INSTRUCCIONES-IA.md](INSTRUCCIONES-IA.md)).
+
+| Cuentas y saldo | Resumen con calendario |
+|---|---|
+| ![Cuentas con saldo](capturas/cuentas.jpg) | ![Resumen con calendario](capturas/calendario.jpg) |
+
 ## Así se usa
 
 | Registrar un trade | Importar de ATAS o NinjaTrader | Revisar tu disciplina |
@@ -58,10 +86,10 @@ Cada cambio queda en `respaldos`. Si la IA deja algo mal escrito, la app lo apar
 
 ## Compartir un trade
 
-Abre el trade → **Compartir**. Siempre van la captura, el activo, Long/Short, la fecha y el resultado en R. Tú eliges si añadir confluencias, notas, modelo, escenario, ejecución o dólares.
+Abre el trade → **Compartir** (detalle arriba, en «Novedades 1.2»). Siempre van la gráfica, el activo, Long/Short, la fecha y el resultado en R; tú eliges imagen, fondo, formato y qué datos añadir.
 
-- **Copiar todo / Copiar imagen / Copiar texto**: pégalo con Ctrl + V en Discord, WhatsApp, etc.
-- **Guardar para importar (.minic)**: archivo con todo el trade. Quien lo reciba lo abre en **Importar → Abrir trade compartido** y elige en qué cuenta guardarlo (mejor una aparte, por ejemplo «Alumnos», para no mezclarlo con sus estadísticas).
+- **Copiar imagen / Guardar PNG / Copiar todo / Copiar texto**: pégalo con Ctrl + V en Discord, WhatsApp, etc.
+- **Enviar a otro journal (.minic)**: archivo con todo el trade. Quien lo reciba lo abre en **Importar → Abrir trade compartido** y elige en qué cuenta guardarlo (mejor una aparte, por ejemplo «Alumnos», para no mezclarlo con sus estadísticas).
 
 ## Actualizar
 
@@ -76,7 +104,7 @@ npm ci --include=dev
 npm start
 ```
 
-- `index.html` contiene el diseño, las métricas y los formularios. `import.js` lee Excel y CSV.
+- `index.html` contiene el diseño, las métricas y los formularios. `studio.js` y `studio.css` arman la tarjeta de Compartir (fondos en `aura/`). `import.js` lee Excel y CSV.
 - `main.js` y `bridge.js` gestionan la ventana y el almacenamiento local. Usa `npm start -- --qa` para trabajar con un perfil temporal.
 - `npm test` ejecuta las pruebas con registros sintéticos en Windows. `npm run build` genera tu instalador con el compilador de .NET Framework de Windows. Cierra la app antes de reinstalar.
 - El ícono se edita en `minic.svg`. Con Edge instalado, ejecuta `npm run icon` para regenerar el PNG y el ICO.

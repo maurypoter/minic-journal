@@ -4,12 +4,19 @@ Abre **Instalar-MINIC-Journal.exe** y acepta la instalación para tu usuario. Se
 
 ## Primer día
 
-1. En Cuentas, edita Principal. Ajusta el nombre y el riesgo habitual en USD. Crea cuentas adicionales si replicas. En Backtest se usan sesiones independientes.
-2. En Personalizar define modelos, escenarios, confluencias, tema y fondo. Premarket es opcional.
+1. En Cuentas, edita Principal. Ajusta el nombre, el balance antes del primer trade y el riesgo habitual en USD. En Editar → Movimiento puedes agregar depósitos y retiros. Saldo = inicial + P&L histórico + depósitos − retiros. El porcentaje divide el P&L entre el inicial y el acierto excluye cierres en cero. El saldo total suma las cuentas activas con inicial definido y se oculta si falta alguno. Crea cuentas adicionales si replicas. En Backtest se usan sesiones independientes.
+2. En Ajustes define modelos, escenarios, confluencias, tema en Apariencia y fondo. Premarket es opcional.
 3. Registra el cierre con dinero o R. El riesgo es la pérdida inicial que contemplabas para la posición completa. Puedes pegar capturas con Ctrl + V. Para replicar, selecciona otras cuentas dentro del mismo registro y ajusta sus importes. Una decisión puede tener varias ejecuciones.
 4. Pulsa una operación para editarla o calificar su ejecución. En Disciplina revisa la semana, el sistema, la frecuencia y el simulador. Define tu propio límite diario. Las métricas de fondeo dependen de tus reglas y cierres registrados. El drawdown no incluye fluctuaciones intratrade.
-5. Para IA: copia el mensaje para que una IA de tu PC registre y edite trades leyendo `INSTRUCCIONES-IA.md`, o copia un resumen para analizar en una IA del navegador.
-6. En un trade, Compartir crea una tarjeta (imagen y texto) y un archivo .minic para importarlo en otro MINIC Journal.
+5. Para IA: copia el mensaje para que una IA de tu PC gestione trades, capturas, cuentas, movimientos, planes y ajustes leyendo `INSTRUCCIONES-IA.md`, o copia un resumen para analizar en una IA del navegador.
+6. En el resumen del día o dentro de un trade, Compartir crea una tarjeta (imagen y texto) y un archivo .minic para importarlo en otro MINIC Journal.
+
+## Novedades 1.2
+- Ajustes → Resumen ordena bloques y elige tres métricas junto al resultado. Usa «…» para elegir fechas. Pasa el cursor por un día para ver sus trades.
+- Cuentas → Evolución muestra el capital por cierre y movimiento. El margen de fondeo es orientativo y usa netos del ciclo sin fluctuaciones intratrade ni ajustes de la firma. Los retiros del ciclo en Fondeo son informativos. Para mover el saldo registra el retiro en Editar.
+- Análisis → Ejecución agrupa por hora, orden, resultado anterior, confluencias y calificación. Operaciones busca dentro del periodo.
+- Compartir requiere una gráfica para exportar la tarjeta. El fondo es independiente. Las preferencias de Aura, favoritos y borradores de altas se guardan localmente en este equipo, fuera del JSON. Deshacer una edición o eliminación está disponible durante 10 segundos.
+- Para IA → Actividad externa registra cambios detectados con la app abierta. Restaurar usa la copia completa anterior mientras siga disponible en Respaldos.
 
 ## Operaciones → Importar
 

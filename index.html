@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src 'self'; connect-src 'self' blob: data:"><title>MINIC Journal</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:"><title>MINIC Journal</title>
 <style>
 @font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
 
@@ -51,7 +51,7 @@ header{background:var(--card);border-bottom:1px solid var(--line)}nav{height:70p
 #tooltip{position:absolute;pointer-events:none;border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.65;box-shadow:0 6px 18px #0002}
 #strategies{display:grid;gap:7px}.strategy{display:grid;grid-template-columns:1fr auto;padding:7px 0;text-align:left;gap:9px}.strategy b{font-weight:600}.strategy small{margin-left:7px;font-size:11px}.track{grid-column:1/-1;height:5px;background:var(--muted);border-radius:4px;overflow:hidden}.track i{display:block;height:100%;border-radius:4px;background:#39bc91}.track i.neg{background:#ff776d}
 table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th,td{border-bottom:1px solid var(--line);padding:14px 6px}th{font-size:12px;color:var(--sub);font-weight:480;padding-top:1px}th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{text-align:right;padding-right:0}td:last-child{font-weight:600}tr:last-child td{border:0}tbody tr:hover{background:var(--soft)}tbody tr{cursor:pointer}td button{padding:0}td svg{width:14px}td small{margin-left:7px}footer{padding:20px 0 32px}footer button{font-size:12px}
-dialog{width:min(94vw,540px);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:26px;max-height:94dvh;box-shadow:0 22px 80px #0002}dialog::backdrop{background:#11111855;backdrop-filter:blur(8px)}
+dialog{width:min(94vw,540px);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:26px;max-height:94dvh;box-shadow:0 22px 80px #0002}dialog::backdrop{background:#11111855;backdrop-filter:blur(8px)}#bell em{font-style:normal;background:var(--accent);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px}#bell[hidden]{display:none}.pendRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.pendRow small{display:block;color:var(--sub);margin-top:3px;font-size:12px}html:has(dialog[open]){overflow:hidden}dialog{overscroll-behavior:contain}.zarr{position:fixed;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;background:#000b;color:#fff;font-size:36px;line-height:1;cursor:pointer;border:1px solid #fff4;padding:0 0 4px}.zarr:hover{background:#000e}.zarr:focus{outline:none}.zarr.l{left:18px}.zarr.r{right:18px}.zcap{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;background:#000b;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
 dialog:has(#add){width:min(94vw,646px)}dialog h2{font-size:22px}dialog>.row:first-child>button{background:var(--soft);border-radius:50%;padding:7px}dialog p{line-height:1.6;margin:14px 0;color:var(--sub)}dialog .row{margin-bottom:14px}
 label,.legend{display:grid;gap:7px;font-size:12px;font-weight:530;min-width:0}input,textarea,select{padding:11px 12px;color:var(--text);width:100%;min-width:0;font-size:14px;font-weight:430;border:1px solid var(--line);background:var(--soft);border-radius:11px}
 textarea{resize:vertical;line-height:1.45}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wide{grid-column:1/-1}.four{display:grid;grid-template-columns:1.28fr 1fr .9fr .9fr;gap:10px}
@@ -243,10 +243,47 @@ html{scrollbar-width:thin;scrollbar-color:#85858a55 transparent}
 @media(max-width:410px){.wrap{width:92%}.tabs button{padding-inline:6px}.tools .switch button{padding-inline:7px}.bar .primary{padding-inline:10px}.importRow{font-size:12px}.importRow span{min-width:0;overflow-wrap:anywhere}}
 .welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;grid-column:1/-1;background:var(--soft);border:1px solid var(--line);border-radius:20px}.welcome small{display:block;color:var(--sub);margin-top:4px}.welcome button{flex-shrink:0}
 @media(max-width:520px){#mapper input,#mapper select{font-size:13px;padding-inline:6px}.welcome{font-size:12px;padding:12px}.welcome button{font-size:12px}}
-</style></head><body><div id="sky" aria-hidden="true"><canvas></canvas><img id="wall" hidden alt=""></div>
+.plan h3,.sect{font-size:12px;color:var(--sub);font-weight:600;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.03em}
+.chip{display:inline-block;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--wash);color:var(--accent)}.chip.up{background:rgba(var(--pos),.14);color:var(--up)}.chip.down{background:rgba(var(--neg),.14);color:var(--down)}
+.scen{border:1px solid var(--line);border-radius:16px;padding:14px;margin:8px 0;background:var(--soft)}.scen.played{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.scen>.row{margin:0!important}.scen p{margin:7px 0!important;color:var(--text)!important;font-size:13px;line-height:1.5!important}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.shots .x{position:relative}.shots img{display:block;width:100%;height:88px;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#000}.shots .x button{position:absolute;top:4px;right:4px;background:#000b;color:#fff;padding:3px 8px;border-radius:8px;font-size:11px}
+.kv .item{display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:10px}.kv .item strong{font-weight:480}
+.pill{display:inline-block;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:600;background:var(--wash);color:var(--accent)}
+details.screen{margin:10px 0}details.screen summary{padding:8px 0}
+.day i.plan{position:absolute;bottom:8px;right:9px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
+dialog:has(.plan){width:min(94vw,720px)}.planForm fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;margin:0}.planForm legend{font-size:12px;font-weight:600;padding:0 6px}
+.feel{color:var(--text)!important}
+.plan details.fold{border-top:1px solid var(--line)}.plan details.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 2px;cursor:pointer;font-size:12px;font-weight:620;color:var(--sub);text-transform:uppercase;letter-spacing:.03em}.plan details.fold>summary::-webkit-details-marker{display:none}.plan details.fold>summary:after{content:'+';font-size:17px;font-weight:400}.plan details.fold[open]>summary:after{content:'−'}.plan details.fold>div{padding:0 2px 14px}
+.hero{margin:6px 0 10px}.hero img{display:block;width:100%;max-height:56vh;object-fit:contain;border-radius:14px;background:#000;cursor:zoom-in}.hero .row{margin:10px 0 0!important}.tradeTabs{margin:4px 0 10px!important}.tradeTabs button{font-size:12px}
+.archived{opacity:.62}
+.scen.tdd{background:transparent}.scen.tdd .kv .item{grid-template-columns:minmax(80px,120px) 1fr}.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.why{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin:8px 0}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair2 figure{margin:0;min-width:0}.pair2 figcaption{font-size:11px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.03em;margin:0 0 5px}.pair2 img{max-height:40vh;width:100%;object-fit:contain;display:block;border-radius:10px;cursor:zoom-in}@media(max-width:700px){.pair2{grid-template-columns:1fr}}
+.accountCard{container-type:inline-size}.capital,.portfolio{background:var(--soft);border:1px solid var(--edge);padding:14px;border-radius:16px;margin:12px 0;flex-wrap:wrap}
+.capital strong,.portfolio b{font-size:21px;letter-spacing:-.045em}
+.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;margin-top:12px}
+.figures b,.figures small{display:block;overflow-wrap:anywhere}.figures b{margin-top:4px;font-size:14px}
+.flow{display:grid;grid-template-columns:1.4fr 1.15fr 1fr auto;gap:4px;margin:8px 0}.flow>*{min-width:0;padding:6px}
+@container(max-width:310px){.figures{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr 1fr}.figures{grid-template-columns:1fr 1fr}}
+html[data-skin=glass]{--surface:#ffffffa8;--blur:22px;--gloss:#ffffff94;--edge:#ffffff80;--shadow:0 10px 32px #120c2414}
+html.dark[data-skin=glass]{--surface:#13131e91;--edge:#ffffff2b;--gloss:#ffffff26;--sub:#d1ced9}
+html[data-skin=glass] :is(header,.panel,#metrics,dialog:not(.zoom)){background:linear-gradient(135deg,#ffffff0d,transparent 55%),var(--surface);backdrop-filter:blur(var(--blur)) saturate(145%)}
+html[data-skin=glass] dialog:not(.zoom){background:color-mix(in srgb,var(--card) 83%,transparent)}
+html[data-skin=glass] #sky canvas:not([hidden]){display:block}
+html[data-skin=glass] #sky:after{opacity:var(--dim)}
+html[data-skin=solid]{--surface:var(--card);--blur:0px;--shadow:none}
+html[data-skin=solid] #sky{display:none}
+#skin{margin-bottom:14px}
+#modal .hero .row,#modal .row:has([onclick^="share("]),.dayNet{flex-wrap:wrap}
+.dayNet{padding:10px 12px;background:var(--soft);border-radius:12px;margin:12px 0}
+#modal #copyImg{background:var(--text);color:var(--card)}
+#modal #sharePreview{background:transparent}
+
+@media(prefers-reduced-motion:no-preference){html:not(.still) .hero,html:not(.still) .capital{animation:arrive .22s ease-out}}
+</style><link rel="stylesheet" href="studio.css"></head><body><div id="sky" aria-hidden="true"><canvas></canvas><img id="wall" hidden alt=""></div>
 <header><nav class="wrap">
 <div class="logo"><svg viewBox="0 0 40 30" aria-hidden="true"><defs><linearGradient id="warm"><stop stop-color="#ff103d"/><stop offset="1" stop-color="#ff7251"/></linearGradient></defs><path fill="url(#warm)" d="M0 27 10 3h7l3 12L30 3h7l2 24h-8l-1-13-10 13h-4l-3-13-5 13Z"/></svg>MINIC <span>Journal</span></div>
-<div class="tabs" id="tabs"></div><div class="tools"><button id="custom" onclick="manage()" aria-label="Personalizar"></button><button id="theme" onclick="theme(true)" aria-label="Cambiar tema"></button><button onclick="plan()"><i data-i="file"></i>Premarket</button><button class="border" onclick="ai()"><i data-i="spark"></i>Para IA</button></div>
+<div class="tabs" id="tabs"></div><div class="tools"><button id="bell" class="border" onclick="pendientes()" hidden title="Pendientes">Pendientes<em>0</em></button><button id="custom" onclick="manage(5)" aria-label="Personalizar"></button><button id="theme" onclick="theme(true)" aria-label="Cambiar tema"></button><button onclick="plan()"><i data-i="file"></i>Premarket</button><button class="border" onclick="ai()"><i data-i="spark"></i>Para IA</button></div>
 </nav></header>
 <main class="wrap">
 <div class="bar"><div class="row"><h1 id="title"></h1><button id="account" onclick="accounts()" title="Mis cuentas"></button><div class="switch" id="mode"></div></div><div class="tools"><div class="switch" id="ranges"></div><button class="primary" onclick="tradeForm()"><i data-i="plus"></i>Registrar trade</button></div></div>
@@ -255,7 +292,7 @@ html{scrollbar-width:thin;scrollbar-color:#85858a55 transparent}
 <footer class="row"><span id="ver">MINIC Journal · Local</span><button id="backup" onclick="backups()">Respaldos</button><button onclick="checkUpdates()">Buscar actualización</button><button onclick="startImport()">Importar</button>
 </footer>
 </main><dialog id="preferences"></dialog><dialog id="modal"></dialog><div id="toast" hidden></div>
-<script>
+<script src="studio.js"></script><script>
 const $=s=>document.querySelector(s),modal=$('#modal'),nyDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'}),monthOf=d=>(+d.slice(0,4)-2026)*12+Number(d.slice(5,7))-1,DAY=86400000,ACCENT='#ff4a49',UP='#61dbab',DOWN='#ff7985';
 let end=nyDate(),MS=Date.parse(end)
 function rollDate(){
@@ -271,7 +308,7 @@ function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
 const safe=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const iso=ms=>new Date(ms).toISOString().slice(0,10),dateLabel=d=>new Date(d).toLocaleDateString('es-MX',{timeZone:'UTC',day:'numeric',month:'short'}),sign=v=>v>0?'pos':v<0?'neg':'',num=(v,d=2)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d),sum=(a,f)=>a.reduce((s,t)=>s+f(t),0);
-const setups=['Break & Swing','Reacción en nivel','Rompimiento','Fuera de plan','Sin clasificar'],scenarios=['01','02','ALT','Fuera de plan','Sin plan'],tabs=['Resumen','Operaciones','Escenarios','Cuentas','Disciplina'];
+const setups=['Break & Swing','Reacción en nivel','Rompimiento','Fuera de plan','Sin clasificar'],scenarios=['01','02','ALT','Fuera de plan','Sin plan'],tabs=['Resumen','Operaciones','Análisis','Cuentas','Disciplina'];
 let page=0,mode=0,range=90,month=monthOf(end),unit='R',local={trades:[],plans:{}},seed=347;
 const saved=disk('load')
 if(saved===false){document.body.textContent='No se pudo abrir el registro. Los datos se conservaron.';throw Error('Lectura fallida')}
@@ -310,16 +347,20 @@ function validateBackup(entry){
  check(Array.isArray(items)&&items.length&&(id===-1||idx(id,items.length)))
  items.forEach(a=>{
  check(typeof a.name==='string'&&Number.isFinite(a.risk)&&a.risk>0&&(!a.limit||Number.isFinite(a.limit)))
- if(a.fund)check(validDate(a.fund.start)&&['target','pct','days','min','loss','paid'].every(k=>Number.isFinite(a.fund[k])&&a.fund[k]>=0))
+ check(a.initial==null||Number.isFinite(a.initial)&&a.initial>=0)
+ check(a.flows===undefined||Array.isArray(a.flows)&&a.flows.every(f=>validDate(f.date)&&Number.isFinite(f.amount)&&f.amount!==0))
+ if(a.fund)check(['buffer','withdrawGoal'].every(k=>a.fund[k]==null||Number.isFinite(a.fund[k])&&a.fund[k]>=0)&&validDate(a.fund.start)&&['target','pct','days','min','loss','paid'].every(k=>Number.isFinite(a.fund[k])&&a.fund[k]>=0))
  })
  }
  check(d.catalogs?.length===3&&d.hidden?.length===3&&d.catalogs.every((a,i)=>Array.isArray(a)&&a.length>=[5,5,6][i]&&a.every(s=>typeof s==='string')&&Array.isArray(d.hidden[i])))
  check(d.plans&&d.reviews&&d.reasons&&Object.values(d.reviews).every(v=>idx(v,3))&&Object.values(d.reasons).every(v=>typeof v==='string'))
+ check(!d.days||typeof d.days==='object'&&!Array.isArray(d.days)&&Object.entries(d.days).every(([k,v])=>validDate(k)&&v&&typeof v==='object'&&['premarketImages','postmarketImages','context','keyLevels'].every(f=>!v[f]||Array.isArray(v[f]))))
  const ids=new Set()
  for(const t of d.trades){
  check(integer(t.id)&&!ids.has(t.id)&&validDate(t.date)&&/^\d\d:\d\d$/.test(t.time)&&typeof t.sym==='string'&&/^[A-Z0-9._ /@+-]{1,40}$/.test(t.sym)&&['Long','Short'].includes(t.side)&&idx(t.mode,2)&&idx(t.k,d.catalogs[0].length)&&idx(t.sc,d.catalogs[1].length)&&img(t.image)&&(!t.reason||typeof t.reason==='string')&&idx(t.review??0,3))
  ids.add(t.id)
  check(Array.isArray(t.ids)&&t.ids.every(id=>idx(id,d.catalogs[2].length)))
+ check((!t.feel||typeof t.feel==='string')&&(!t.shots||Array.isArray(t.shots)&&t.shots.every(s=>typeof s==='string'))&&(!t.screen||typeof t.screen==='object'))
  const legs=t.executions??[{account:t.account??0,risk:t.risk,net:cash(t)}]
  check(Array.isArray(legs)&&legs.length&&new Set(legs.map(l=>l.account)).size===legs.length&&legs.every(l=>idx(l.account,(t.mode?d.sessions:d.accounts).length)&&Number.isFinite(l.risk)&&l.risk>0&&Number.isFinite(l.net)))
  }
@@ -365,13 +406,16 @@ const photo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 icons.moon='M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z'
 
 // Los índices son estables. Archivar oculta una opción sin borrar su historial.
-const pref=$('#preferences'), catalogs=[setups,scenarios,tags], names=['Modelos','Escenarios','Confluencias','Fondo']
+const pref=$('#preferences'), catalogs=[setups,scenarios,tags], names=['Modelos','Escenarios','Confluencias','Apariencia','Secciones','Resumen']
 icons.tune='M3 6h5m4 0h9M3 18h9m4 0h5M8 4h4v4H8zM12 16h4v4h-4z'
 icons.wallet='M4 7h16v13H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2l12-2v4m4 5h-5v4h5'
-$('#custom').title='Personalizar modelos, escenarios, confluencias y fondo';$('#custom').innerHTML=icon('tune')+'<span class="lbl">Personalizar</span>'
+$('#custom').title='Personalizar resumen, modelos, apariencia y secciones';$('#custom').innerHTML=icon('tune')+'<span class="lbl">Ajustes</span>'
 const presets=['Bermellón','Carmín','Grafito']
 local.accounts??=[{name:'Principal',risk:200}]
 local.current??=0
+if(local.current>=0&&local.accounts[local.current]?.archived)local.current=-1
+let keepAccounts=new Set()
+const shown=(a,i)=>!a.archived||keepAccounts.has(i)||i===view.current
 local.hidden??=[[],[],[]]
 local.wall??=0
 local.dim??=26
@@ -387,21 +431,22 @@ function sessionPanel(i){
  const session=books()[i],list=project(i).filter(inPeriod)
  const avg=list.length?fmt(sum(list,value)/list.length):'—'
  return `<article class="accountCard"><div class="row"><button class="acctName" onclick="selectAccount(${i})"><i class="dot"></i>${safe(session.name)} ${icon('long')}</button>${btn('Editar','editAccount('+i+')')}</div>
+ ${capitalBlock(session,project(i),i)}<button onclick="evolution(${i})">Evolución ↗</button>
  <div class="accountHero"><div><small>Neto · ${period()}</small><strong class="${sign(sum(list,value))}">${fmt(sum(list,value))}</strong></div><canvas class="spark" data-id="${i}" aria-label="Curva de la sesión"></canvas></div>
- <div class="pair"><span>${list.length} trades</span><span>Media ${avg}</span><span>Disciplina ${adherence(list)}</span></div>
+ <div class="pair"><span>${list.length} ${list.length===1?'trade':'trades'}</span><span>Media ${avg}</span><span>Disciplina ${adherence(list)}</span></div>
  <div class="dd"><div class="row">Drawdown máximo <b>${fmt(-drawdown(list,value).max)}</b></div><p class="caption">${safe(session.hypothesis||'Añade una hipótesis para comparar tus pruebas.')}</p></div></article>`
 }
 function sessionsPanel(){
- return '<section class="panel full"><div class="heading"><h2>Sesiones de backtest</h2><button class="border" onclick="editAccount()">+ Crear sesión</button></div><div class="accountGrid">'+books().map((_,i)=>sessionPanel(i)).join('')+'</div><p class="caption">Cada trade nuevo corresponde a una sesión. Se conservan las copias anteriores a esta versión. La curva y las métricas usan el periodo seleccionado.</p></section>'
+ return '<section class="panel full"><div class="heading"><h2>Sesiones de backtest</h2><button class="border" onclick="editAccount()">+ Crear sesión</button></div><div class="accountGrid">'+books().map((_,i)=>sessionPanel(i)).join('')+'</div><p class="caption">Cada trade nuevo corresponde a una sesión. Se conservan las copias anteriores a esta versión. La curva y el neto usan el periodo seleccionado.</p></section>'
 }
 function editSession(i){
  const a=books()[i]
- showSettings(a?'Editar sesión':'Crear sesión','<form class="fields"><label class="wide">Nombre de sesión<input id="acctName" required maxlength="38" placeholder="Retesteo · Apertura NY" value="'+safe(a?.name)+'"></label><label class="wide">Hipótesis<textarea id="hypothesis" maxlength="300" placeholder="¿Qué quiero comprobar?">'+safe(a?.hypothesis)+'</textarea></label><label class="wide">Riesgo simulado en USD<input required type="number" min=".01" step=".01" id="acctRisk" value="'+(a?.risk??100)+'"></label><button class="primary wide">'+(a?'Guardar':'Crear y usar')+'</button></form>')
+ showSettings(a?'Editar sesión':'Crear sesión','<form class="fields"><label class="wide">Nombre de sesión<input id="acctName" required maxlength="38" placeholder="Retesteo · Apertura NY" value="'+safe(a?.name)+'"></label>'+capitalFields(a)+'<label class="wide">Hipótesis<textarea id="hypothesis" maxlength="300" placeholder="¿Qué quiero comprobar?">'+safe(a?.hypothesis)+'</textarea></label><label class="wide">Riesgo simulado en USD<input required type="number" min=".01" step=".01" id="acctRisk" value="'+(a?.risk??100)+'"></label><button class="primary wide">'+(a?'Guardar':'Crear y usar')+'</button></form>')
  $('#preferences form').onsubmit=e=>{
  e.preventDefault()
  const name=$('#acctName').value.trim()
  if(!name||books().some((x,j)=>i!==j&&x.name.toLowerCase()===name.toLowerCase()))return invalidName($('#acctName'))
- const session={name,risk:+$('#acctRisk').value,hypothesis:$('#hypothesis').value}
+ const session={...a,...readCapital(),name,risk:+$('#acctRisk').value,hypothesis:$('#hypothesis').value}
  if(a){books()[i]=session;saveSettings();pref.close();render()}else selectAccount(books().push(session)-1)
  }
 }
@@ -496,7 +541,7 @@ function computeFunding(list,f){
 function fundEdit(i){
  const f=books()[i].fund||{}
  showSettings('Reglas · '+books()[i].name,`<form class="fields">
- <label>Fase<select id="phase"><option>Evaluación</option><option>Fondeada</option></select></label>
+ <label>Fase<select id="phase"><option>Evaluación</option><option>Fondeada</option><option>Personal</option></select></label>
  <label>Inicio del ciclo<input type="date" required id="startCycle" min="1970-01-01" max="${end}" value="${f.start||end.slice(0,7)+'-01'}"></label>
  <label>Objetivo neto USD<input id="target" type="number" min="0" step=".01" value="${f.target||''}"></label>
  <label>Consistencia máxima %<input type="number" id="consistency" min=".01" max="100" step=".01" value="${f.pct||''}"></label>
@@ -504,25 +549,28 @@ function fundEdit(i){
  <label>Días mínimos<input type="number" min="0" id="days" value="${f.days||''}"></label>
  <label>Neto mínimo por día USD<input type="number" min="0" step=".01" id="minimum" placeholder="Cualquier día operado" value="${f.min||''}"></label>
  <label>Tope de pérdida diaria USD<input type="number" min=".01" step=".01" id="loss" value="${f.loss||''}"></label>
+ <label>Drawdown<select id="ddMode"><option value="static">Estático</option><option value="trail">Trailing por cierre</option><option value="eod">Fin del día (EOD)</option></select></label>
+ <label>Margen inicial USD<input type="number" id="buffer" min="0" step=".01" value="${Number(f.buffer)||''}"></label>
+ <label>Objetivo de retiro USD<input type="number" id="withdrawGoal" min="0" step=".01" value="${Number(f.withdrawGoal)||''}"></label>
  <label>Retiros del ciclo USD<input type="number" min="0" step=".01" id="paid" value="${f.paid||''}"></label>
  <div class="caption wide">Criterios opcionales. La consistencia usa el mejor día dividido entre el neto del ciclo. Los retiros son informativos y no alteran el P&amp;L. Cambiar el inicio recalcula el ciclo sin borrar operaciones.</div>
  <button type="button" onclick="pref.close()">Cancelar</button><button class="primary">Guardar reglas</button></form>`)
- $('#phase').selectedIndex=f.funded?1:0
+ $('#ddMode').value=f.ddMode||'static';$('#phase').selectedIndex=f.personal?2:f.funded?1:0
  $('#preferences form').onsubmit=e=>{
  e.preventDefault()
- books()[i].fund={funded:!!$('#phase').selectedIndex,start:$('#startCycle').value,target:+$('#target').value,pct:+$('#consistency').value,strict:$('#strict').checked,days:+$('#days').value,min:+$('#minimum').value,loss:+$('#loss').value,paid:+$('#paid').value}
+ books()[i].fund={personal:$('#phase').selectedIndex===2,ddMode:$('#ddMode').value,buffer:+$('#buffer').value,withdrawGoal:+$('#withdrawGoal').value,funded:$('#phase').selectedIndex===1,start:$('#startCycle').value,target:+$('#target').value,pct:+$('#consistency').value,strict:$('#strict').checked,days:+$('#days').value,min:+$('#minimum').value,loss:+$('#loss').value,paid:+$('#paid').value}
  focusFund=i;saveSettings();pref.close();render()
  }
 }
 function fundJump(i){focusFund=i;render();$('#funding').scrollIntoView({block:'center'})}
 function funding(){
  const acct=books()[focusFund],f=acct.fund
- const head='<section class="panel full" id="funding"><div class="heading"><h2>Fondeo</h2><select aria-label="Cuenta de fondeo" onchange="fundJump(+this.value)">'+books().map((a,i)=>'<option value="'+i+'" '+(i===focusFund?'selected':'')+'>'+safe(a.name)+'</option>').join('')+'</select></div>'
+ const head='<section class="panel full" id="funding"><div class="heading"><h2>Fondeo</h2><select aria-label="Cuenta de fondeo" onchange="fundJump(+this.value)">'+books().map((a,i)=>shown(a,i)||i===focusFund?'<option value="'+i+'" '+(i===focusFund?'selected':'')+'>'+safe(a.name)+'</option>':'').join('')+'</select></div>'
  if(!f)return head+'<p class="caption">Configura el ciclo, la consistencia y los requisitos de esta cuenta.</p><button class="border" onclick="fundEdit('+focusFund+')">Configurar reglas</button></section>'
  const x=computeFunding(project(focusFund),f)
  const inNet=n=>usd(Math.max(0,n-x.net)),dayBest=[...x.days].find(([,v])=>v>0&&v===Math.round(x.best*100))
  const ratio=x.ratio===null?'Sin neto positivo':x.ratio.toFixed(2)+'%'
- return head+`<div class="row"><small>${f.funded?'Fondeada':'Evaluación'} · Desde ${dateLabel(f.start)} · USD</small><button class="border" onclick="fundEdit(${focusFund})">Editar reglas</button></div>
+ return head+`<div class="row"><small>${f.personal?'Personal':f.funded?'Fondeada':'Evaluación'} · Desde ${dateLabel(f.start)} · USD</small><button class="border" onclick="fundEdit(${focusFund})">Editar reglas</button></div>
  <div class="trio"><div><small>Neto del ciclo</small><strong>${money(x.net)}</strong><small>Objetivo ${f.target?usd(f.target):'sin definir'}</small></div>
  <div><small>Consistencia</small><strong class="${!f.pct?'':x.pass?'pos':'neg'}">${ratio}</strong><small>${f.pct?(f.strict?'Menos de ':'Máximo ')+f.pct+'%':'Sin límite'}</small></div>
  <div><small>Días válidos</small><strong>${x.count}${f.days?' / '+f.days:''}</strong><small>${f.min?'Desde '+usd(f.min)+' netos':'Días operados'}</small></div></div>
@@ -558,12 +606,43 @@ local.multiVersion=1
 local.sessions??=[{name:'Sesión 1',risk:100,hypothesis:''}]
 local.sessionIndex??=0
 local.reasons??={}
+// Secciones opcionales (Personalizar → Secciones). Apagarlas solo las oculta: los datos se conservan.
+local.features??={}
+local.days??={}
+const on=k=>!!local.features[k]
+const picCache=new Map()
+function pic(ref){if(!ref)return '';if(ref.startsWith('data:'))return ref;if(!picCache.has(ref))picCache.set(ref,disk('img',ref)||'');return picCache.get(ref)}
+function zoom(src,list){
+ list=(list||[{src}]).filter(p=>p&&p.src);if(!list.length)return
+ let i=Math.max(0,list.findIndex(p=>p.src===src))
+ const z=document.createElement('dialog');z.className='zoom'
+ z.innerHTML='<img alt="Captura"><div class="zcap"></div>'+(list.length>1?'<button class="zarr l" aria-label="Anterior">‹</button><button class="zarr r" aria-label="Siguiente">›</button>':'')
+ const show=()=>{z.querySelector('img').src=list[i].src;const c=[list[i].label,list.length>1?(i+1)+' de '+list.length:''].filter(Boolean).join(' · ');z.querySelector('.zcap').textContent=c;z.querySelector('.zcap').hidden=!c}
+ z.step=d=>{i=(i+d+list.length)%list.length;show()}
+ z.onclick=e=>{const a=e.target.closest('.zarr');if(a){z.step(a.classList.contains('l')?-1:1);return}z.close()}
+ z.onclose=()=>z.remove();document.body.append(z);show();z.showModal()
+}
+// Imágenes de un trade en orden: entrada primero, la última captura = cómo terminó.
+function tradePics(t){
+ const out=[],seen=new Set(),add=(src,label)=>{if(src&&!seen.has(src)){seen.add(src);out.push({src,label})}}
+ const sh=(t.shots||[]).map(pic)
+ add(t.image||sh[0],'Entrada')
+ sh.forEach((x,k)=>add(x,k===sh.length-1?'Cómo terminó':'Captura '+(out.length+1)))
+ return out
+}
+function gallery(list,id,removable=false){return '<div class="shots" id="'+id+'">'+(list||[]).map((_,i)=>'<div class="x"><img data-shot="'+i+'" alt="Captura">'+(removable?'<button type="button" data-del="'+i+'">Quitar</button>':'')+'</div>').join('')+'</div>'}
+function fillGallery(id,list){const root=document.getElementById(id);if(!root)return;const g=(list||[]).map((r,k)=>({src:pic(r),label:'Captura '+(k+1)}));root.querySelectorAll('[data-shot]').forEach(im=>{const src=pic(list[+im.dataset.shot]);im.src=src;im.onclick=()=>zoom(src,g)})}
+const label=k=>String(k).replace(/([a-zá-ú])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase())
+const plain=v=>Array.isArray(v)?v.map(plain).join(' · '):v&&typeof v==='object'?Object.entries(v).map(([a,b])=>label(a)+': '+(b===true?'✓':b===false?'✗':plain(b))).join('\n'):String(v)
+function kv(o){return '<div class="kv">'+Object.entries(o||{}).filter(([,v])=>v!==''&&v!=null&&!(Array.isArray(v)&&!v.length)).map(([k,v])=>'<div class="item"><span>'+safe(label(k))+'</span><strong class="txt">'+safe(plain(v))+'</strong></div>').join('')+'</div>'}
+async function shrink(f,max=1600){const img=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,max/img.width,max/img.height);c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();return c.toDataURL('image/webp',.84)}
 focusFund=Math.max(0,local.accounts.findIndex(a=>a.fund))
 const consolidated=()=>page===3||view.current===-1
 const cash=t=>t.net??Math.round(t.r*t.risk*100)/100
 const usd=n=>money(Math.round(n*100)/100).replace('+','')
-const inPeriod=t=>weekly()?Date.parse(t.date)>=weekStart&&Date.parse(t.date)<weekStart+7*DAY:!range||Date.parse(t.date)>MS-range*DAY
-const period=()=>range?range+' días':'Histórico'
+let customInterval=null
+const inPeriod=t=>weekly()?Date.parse(t.date)>=weekStart&&Date.parse(t.date)<weekStart+7*DAY:customInterval?t.date>=customInterval[0]&&t.date<=customInterval[1]:!range||Date.parse(t.date)>MS-range*DAY
+const period=()=>customInterval?customInterval.join(' — '):range?range+' días':'Histórico'
 const executionCount=a=>sum(a,t=>t.legs.length)
 function drawdown(list,measure=cash){
  let running=0,peak=0,max=0
@@ -586,13 +665,52 @@ function adherence(data){
  const n=data.filter(t=>t.review).length
  return n?Math.round(100*data.filter(t=>t.review===1).length/n)+'%':'—'
 }
+function capitalFields(a){
+ return `<label class="wide">Balance inicial en USD<input id="initial" type="number" min="0" step=".01" placeholder="Antes del primer trade" value="${a?.initial??''}"></label>
+ <div class="wide"><div class="row"><b>Depósitos y retiros</b><button type="button" class="border" onclick="addFlow()">+ Movimiento</button></div>
+ <div id="flows">${(a?.flows||[]).map(flowRow).join('')}</div><small>Se suman al saldo sin alterar el P&L ni el acierto.</small></div>`
+}
+function flowRow(f){
+ return `<div class="flow"><input aria-label="Fecha" type="date" required max="${end}" value="${safe(f.date)}"><select aria-label="Movimiento"><option value="1">Depósito</option><option value="-1" ${f.amount<0?'selected':''}>Retiro</option></select><input aria-label="Importe USD" required type="number" step=".01" min=".01" placeholder="USD" value="${Math.abs(f.amount)||''}"><button type="button" aria-label="Quitar movimiento" onclick="this.parentNode.remove()">×</button></div>`
+}
+function addFlow(){
+ $('#flows').insertAdjacentHTML('beforeend',flowRow({date:end}))
+ $('#flows').lastElementChild.children[2].focus()
+}
+function readCapital(){
+ return {initial:$('#initial').value===''?null:$('#initial').valueAsNumber,flows:Array.from($('#flows').children,row=>{
+ const [date,dir,amount]=row.children
+ return {date:date.value,amount:dir.value*amount.valueAsNumber}
+ })}
+}
+function capital(a,list){
+ const flows=a.flows||[],deposits=sum(flows,f=>Math.max(0,f.amount)),withdrawals=sum(flows,f=>Math.max(0,-f.amount))
+ const pnl=Math.round(sum(list,cash)*100)/100,closed=list.filter(t=>cash(t)!==0)
+ const rate=closed.length?(100*closed.filter(t=>cash(t)>0).length/closed.length).toFixed(1)+'%':'—'
+ const initial=a.initial,balance=initial==null?null:initial+pnl+deposits-withdrawals
+ return {initial,pnl,deposits,withdrawals,balance,rate}
+}
+function capitalBlock(a,list,i){
+ const {initial,pnl,deposits,withdrawals,balance,rate}=capital(a,list)
+ const cell=(k,v,c='')=>`<span><small>${k}</small><b class="${c}">${v}</b></span>`
+ return `<div class="capital"><div class="row"><small>Saldo actual · USD</small>${balance==null?btn('Definir balance','editAccount('+i+')'):'<strong>'+usd(balance)+'</strong>'}</div>
+ <div class="figures">${cell('Inicial',initial==null?'—':usd(initial))}${cell('P&L histórico',money(pnl),sign(pnl))}${cell('P&L / inicial',initial?num(100*pnl/initial)+'%':'—',initial?sign(pnl):'')}
+ ${cell('Depósitos',usd(deposits))}${cell('Retiros',usd(withdrawals))}${cell('Acierto histórico',rate)}</div></div>`
+}
+function activeBalance(){
+ const active=books().flatMap((a,i)=>a.archived?[]:[capital(a,project(i))])
+ const missing=active.filter(a=>a.balance==null).length
+ return mode||!active.length?'':`<div class="row portfolio"><span>Saldo total · cuentas activas</span><b>${missing?'Falta inicial en '+missing:usd(sum(active,a=>a.balance))}</b></div>`
+}
 function accountPanel(i){
  const acct=books()[i],history=project(i),list=history.filter(inPeriod),dd=drawdown(history),net=sum(list,cash)
  const limit=acct.limit||0,percent=limit?100*dd.now/limit:0
  return `<article class="accountCard">
  <div class="row"><button class="acctName" onclick="selectAccount(${i})"><i class="dot"></i>${safe(acct.name)} ${icon('long')}</button>${btn('Editar','editAccount('+i+')')}</div>
- <div class="accountHero"><div><small>Neto · ${period()}</small><strong class="${sign(net)}">${money(net)}</strong></div><canvas class="spark" data-id="${i}" aria-label="Resultado acumulado de la cuenta"></canvas></div>
- <div class="pair"><span>${list.length} trades</span><span>${num(sum(list,t=>t.r))}R</span><span>Disciplina ${adherence(list)}</span></div>
+ ${progress(i)}<div class="row"><small>Saldo actual</small><h2>${acct.initial==null?'Sin inicial':usd(capital(acct,history).balance)}</h2></div>
+ <button class="config" onclick="evolution(${i})">Evolución del capital ↗</button><details class="report"><summary>Detalles y movimientos</summary>${capitalBlock(acct,history,i)}
+ </details><div class="accountHero"><div><small>Neto · ${period()}</small><strong class="${sign(net)}">${money(net)}</strong></div><canvas class="spark" data-id="${i}" aria-label="Resultado acumulado de la cuenta"></canvas></div>
+ <div class="pair"><span>${list.length} ${list.length===1?'trade':'trades'}</span><span>${num(sum(list,t=>t.r))}R</span><span>Disciplina ${adherence(list)}</span></div>
  <div class="dd"><div class="row"><span>Drawdown actual</span><b>${usd(dd.now)}</b></div>
  ${limit?`<div class="gauge"><i style="width:${Math.min(100,percent)}%"></i></div><div class="row"><small>Tope personal ${usd(limit)}</small><strong class="${percent>=100?'neg':''}">${percent>=100?'Límite alcanzado':usd(limit-dd.now)+' libres'}</strong></div>`:'<button class="config" onclick="editAccount('+i+')">Definir tope personal</button>'}
  <div class="row"><small>Drawdown máximo histórico</small><strong>${usd(dd.max)}</strong></div></div>
@@ -602,8 +720,8 @@ function accountPanel(i){
 function compare(){
  return `<section class="panel full">
  <div class="heading"><h2>Comparar cuentas</h2><button class="border" onclick="editAccount()">${icon('plus')}Crear cuenta</button></div>
- <div class="accountGrid">${books().map((_,i)=>accountPanel(i)).join('')}</div>
- <p class="caption">El drawdown de cada cuenta se mide en USD desde el máximo acumulado de operaciones cerradas, con todo su historial en este modo. El tope personal es opcional. Las reglas de la firma y el saldo flotante quedan fuera de este cálculo.</p></section>`
+ ${activeBalance()}<div class="accountGrid">${books().map((a,i)=>a.archived?'':accountPanel(i)).join('')}</div>
+ <p class="caption">El saldo incluye todo el historial. Acierto sin trades en cero. El drawdown de cada cuenta se mide en USD desde el máximo acumulado de operaciones cerradas, con todo su historial en este modo. El tope personal es opcional. Las reglas de la firma y el saldo flotante quedan fuera de este cálculo.</p></section>`
 }
 function sparks(){
  document.querySelectorAll('.spark').forEach(c=>{
@@ -640,35 +758,45 @@ function singleHelp(){
  const dd=drawdown(all),limit=current().limit
  return '<div class="scope full"><span>Drawdown actual '+usd(dd.now)+(limit?' · '+usd(Math.max(0,limit-dd.now))+' hasta el tope':'')+'</span><small>Histórico en USD · Máximo '+usd(dd.max)+' · Solo operaciones cerradas</small></div>'
 }
+const countLabel=a=>a.length+(a.length===1?' decisión':' decisiones')+' · '+executionCount(a)+(executionCount(a)===1?' ejecución':' ejecuciones')
 function scopeHelp(){
  if(mode)return '<div class="scope full"><span>'+rows.length+' decisiones · Todas las sesiones</span><small>Solo backtest. No se incluyen operaciones reales.</small></div>'
- return '<div class="scope full"><span>'+rows.length+' decisiones · '+executionCount(rows)+' ejecuciones</span><small>USD suma las cuentas. En R, cada decisión divide el neto total entre el riesgo total de sus copias.</small></div>'
+ return '<div class="scope full"><span>'+countLabel(rows)+'</span><small>USD suma las cuentas. En R, cada decisión divide el neto total entre el riesgo total de sus copias.</small></div>'
 }
 function accounts(){
  const summary=project(-1).filter(inPeriod)
- const total='<button class="entry '+(view.current===-1?'selected':'')+'" data-account="-1" onclick="selectAccount(-1)"><span>'+allName()+'<small>'+summary.length+' decisiones · '+executionCount(summary)+' ejecuciones</small></span><b>'+fmt(sum(summary,value))+'</b></button>'
+ const total='<button class="entry '+(view.current===-1?'selected':'')+'" data-account="-1" onclick="selectAccount(-1)"><span>'+allName()+'<small>'+countLabel(summary)+'</small></span><b>'+fmt(sum(summary,value))+'</b></button>'
 
- showSettings(mode?'Mis sesiones':'Mis cuentas',total+books().map((a,i)=>{
- const list=project(i).filter(inPeriod)
- return '<div class="manageRow">'+btn('<span>'+safe(a.name)+'<small>'+list.length+(list.length===1?' trade':' trades')+' · '+(mode?'Backtest':'Real')+' · '+fmt(sum(list,value))+'</small>'+ '</span>'+(i===view.current?'✓':''),'selectAccount('+i+')',false,'style="flex:1" data-account="'+i+'"').replace('class=""','class="entry '+(i===view.current?'selected':'')+'"')+btn('Editar','editAccount('+i+')')+'</div>'
- }).join('')+'<button class="primary" onclick="editAccount()">'+icon('plus')+(mode?'Crear sesión':'Crear cuenta')+'</button><p class="quiet">Mismo periodo · '+(weekly()?weekText(weekStart):range?range+' días':'histórico')+'. Las estadísticas, el premarket y las capturas se guardan por separado. Los modelos son comunes a tu operativa.</p>')
+ const rowOf=(a,i)=>{
+ const history=project(i),list=history.filter(inPeriod),{balance}=capital(a,history)
+ return '<div class="manageRow'+(a.archived?' archived':'')+'">'+btn('<span>'+safe(a.name)+'<small>'+list.length+(list.length===1?' trade':' trades')+' · '+(mode?'Backtest':'Real')+' · '+fmt(sum(list,value))+'</small><small>Saldo · '+(balance==null?'Sin inicial':usd(balance))+'</small>'+ '</span>'+(i===view.current?'✓':''),'selectAccount('+i+')',false,'style="flex:1" data-account="'+i+'"').replace('class=""','class="entry '+(i===view.current?'selected':'')+'"')+btn('Editar','editAccount('+i+')')+'</div>'
+ },gone=books().map((a,i)=>[a,i]).filter(([a])=>a.archived)
+ showSettings(mode?'Mis sesiones':'Mis cuentas',activeBalance()+total+books().map((a,i)=>a.archived?'':rowOf(a,i)).join('')+(gone.length?'<details style="margin:10px 0"><summary class="quiet">Archivadas · '+gone.length+'</summary>'+gone.map(([a,i])=>rowOf(a,i)).join('')+'</details>':'')+'<button class="primary" onclick="editAccount()">'+icon('plus')+(mode?'Crear sesión':'Crear cuenta')+'</button><p class="quiet">Mismo periodo · '+(weekly()?weekText(weekStart):range?range+' días':'histórico')+'. Las estadísticas, el premarket y las capturas se guardan por separado. Los modelos son comunes a tu operativa.</p>')
 }
 function selectAccount(i){weekStart=null;view.current=i;month=monthOf(end);saveSettings();pref.close();if(page===3)go(0);else render()}
 function editAccount(i=-1){
  if(mode)return editSession(i)
  const a=books()[i]
- showSettings(a?'Editar cuenta':'Crear cuenta','<form class="fields"><label class="wide">Nombre de la cuenta<input id="acctName" required maxlength="38" placeholder="Ej. Evaluación NQ" value="'+safe(a?.name)+'"></label><label class="wide">Riesgo inicial habitual en USD<input id="acctRisk" required type="number" step=".01" min=".01" value="'+(a?.risk??200)+'"></label><label class="wide">Tope personal de drawdown en USD · opcional<input id="acctLimit" type="number" min=".01" step=".01" placeholder="Sin tope" value="'+(a?.limit??'')+'"></label><div class="wide quiet">El riesgo se usa como valor inicial al registrar un trade. Puedes cambiarlo en cada operación.</div><button type="button" onclick="accounts()">Volver</button><button class="primary">'+(a?'Guardar':'Crear y usar')+'</button></form>')
+ showSettings(a?'Editar cuenta':'Crear cuenta','<form class="fields"><label class="wide">Nombre de la cuenta<input id="acctName" required maxlength="38" placeholder="Ej. Evaluación NQ" value="'+safe(a?.name)+'"></label>'+capitalFields(a)+'<label class="wide">Riesgo inicial habitual en USD<input id="acctRisk" required type="number" step=".01" min=".01" value="'+(a?.risk??200)+'"></label><label class="wide">Tope personal de drawdown en USD · opcional<input id="acctLimit" type="number" min=".01" step=".01" placeholder="Sin tope" value="'+(a?.limit??'')+'"></label><div class="wide quiet">El riesgo se usa como valor inicial al registrar un trade. Puedes cambiarlo en cada operación.</div><button type="button" onclick="accounts()">Volver</button><button class="primary">'+(a?'Guardar':'Crear y usar')+'</button>'+(a?'<button type="button" class="wide" onclick="archiveAccount('+i+')">'+(a.archived?'Restaurar cuenta':'Archivar cuenta')+'</button><p class="quiet wide">Archivar la quita de tus listas. Sus trades se quedan y siguen contando en «Todas las cuentas».</p>':'')+'</form>')
  $('#acctName').focus()
  $('#preferences form').onsubmit=e=>{
  e.preventDefault();let name=$('#acctName').value.trim(),risk=$('#acctRisk').valueAsNumber
  if(!name||books().some((v,j)=>i!==j&&v.name.toLowerCase()===name.toLowerCase()))return invalidName($('#acctName'))
- const limit=$('#acctLimit').valueAsNumber||null;if(a){books()[i]={...a,name,risk,limit};saveSettings();render();pref.close()}else selectAccount(books().push({name,risk,limit})-1)
+ const limit=$('#acctLimit').valueAsNumber||null;if(a){books()[i]={...a,...readCapital(),name,risk,limit};saveSettings();render();pref.close()}else selectAccount(books().push({...readCapital(),name,risk,limit})-1)
  }
+}
+function archiveAccount(i){
+ const a=books()[i]
+ if(!a.archived&&books().filter(x=>!x.archived).length<2){alert('Conserva al menos una cuenta activa.');return}
+ a.archived=!a.archived;if(a.archived&&view.current===i)view.current=-1
+ saveSettings();render();accounts()
 }
 function invalidName(el){el.setCustomValidity('Usa un nombre único que no esté vacío.');el.reportValidity();el.oninput=()=>el.setCustomValidity('')}
 function manage(k=0){
  const nav='<div class="chooseRow">'+names.map((s,i)=>btn(s,'manage('+i+')',i===k)).join('')+'</div>'
+ if(k===5)return settingsHome(nav)
  if(k===3){appearance(nav);return}
+ if(k===4){sections(nav);return}
  const hidden=local.hidden[k]
  const list=catalogs[k].map((label,i)=>{
  const archived=hidden.includes(i)
@@ -676,6 +804,11 @@ function manage(k=0){
  }).join('')
  showSettings('Personalizar',nav+'<div id="nameEditor"></div>'+list+'<p class="quiet">Renombrar actualiza el historial. Archivar conserva las estadísticas y oculta la opción para nuevos trades.</p>')
  editName(k)
+}
+const sectionInfo=[['plan','Plan del día','Premarket con escenarios, niveles y capturas; al cierre, qué escenario se dio. Para quien planea antes de operar.'],['feelings','Sentimientos','Una caja por trade: cómo te sentiste antes, durante y después. Te recuerda los trades de hoy que no la tengan.'],['screen','Datos de pantalla','Frames y datos que agrega tu IA desde tus grabaciones (MAE, MFE, order flow) y trades automáticos por revisar.']]
+function sections(nav){
+ showSettings('Personalizar',nav+sectionInfo.map(([k,t,d])=>'<label class="toggle" style="align-items:flex-start"><input type="checkbox" data-f="'+k+'" '+(on(k)?'checked':'')+'><span><b>'+t+'</b><small style="display:block;margin-top:4px">'+d+'</small></span></label>').join('')+'<p class="quiet">Apagar una sección solo la oculta: sus datos se conservan.</p>')
+ pref.querySelectorAll('[data-f]').forEach(c=>c.onchange=()=>{local.features[c.dataset.f]=c.checked;saveSettings();render()})
 }
 function editName(k,i=-1){
  const list=catalogs[k],noun=['modelo','escenario','confluencia'][k]
@@ -734,18 +867,38 @@ function field(canvas,preset,small=false){
  ctx.putImageData(data,0,0)
 }
 function wallpaper(){
+ document.documentElement.dataset.skin=local.skin||'classic';surface()
  let img=$('#wall'),sky=$('#sky canvas')
- img.hidden=!local.photo;sky.hidden=!!local.photo;sky.dataset.preset=local.wall
+ img.hidden=!local.photo;sky.hidden=!!local.photo;sky.dataset.preset=local.wall;document.documentElement.classList.toggle('chosenWall',!!local.showPreset&&!local.photo)
  if(local.photo)img.src=local.photo;else field(sky,local.wall)
  document.documentElement.style.setProperty('--dim',local.dim/100)
  document.documentElement.classList.toggle('still',!!local.still)
 }
 function appearance(nav){
- showSettings('Personalizar',nav+'<label>Imagen de Resultado neto<select id="artChoice"><option value="eclipse">Eclipse</option><option value="seda">Seda</option><option value="liso">Color liso</option></select></label><div class="swatches">'+presets.map((s,i)=>btn('<canvas></canvas>'+s,'pickWall('+i+')',false,!local.photo&&local.wall===i?'data-current':'')).join('')+'</div><div class="row"><button class="border" id="uploadWall">'+photo+'Elegir mi fondo</button><button class="border" id="themeSetting">Cambiar a modo '+(local.dark?'claro':'oscuro')+'</button></div><input hidden type="file" accept="image/*" id="chooseWall"><label>Oscurecer fondo<input type="range" min="5" max="95" value="'+local.dim+'" id="dim"></label><label class="toggle"><input type="checkbox" id="motion" '+(local.still?'':'checked')+'>Movimiento suave</label><p class="quiet">La imagen se adapta al fondo y se guarda en este navegador. Se respeta la preferencia del sistema de reducir movimiento.</p>')
- $('#artChoice').value=local.art||'eclipse';$('#artChoice').onchange=e=>{local.art=e.target.value;saveSettings();balanceArt()}
+ showSettings('Personalizar',nav+'<label>Estilo de interfaz<select id="skin"><option value="classic">MINIC</option><option value="midnight">Midnight</option><option value="graphite">Grafito</option><option value="oled">OLED</option><option value="glass">Cristal · translúcido</option><option value="solid">Enfoque · sólido</option></select></label><details class="report"><summary>Color y transparencia</summary><label>Color de botones y selecciones<input type="color" id="accent"></label><label>Opacidad de paneles <output id="opacityValue"></output><input type="range" id="opacity" min="48" max="100"></label><label>Desenfoque detrás de paneles <output id="blurAmountValue"></output><input type="range" id="blurAmount" min="0" max="35"></label><button id="resetSurface">Restablecer</button></details><label>Fondo de la tarjeta «Resultado neto»<select id="artChoice"><option value="eclipse">Eclipse</option><option value="seda">Seda</option><option value="liso">Color liso</option></select></label><div class="swatches">'+presets.map((s,i)=>btn('<canvas></canvas>'+s,'pickWall('+i+')',false,!local.photo&&local.wall===i&&getComputedStyle($('#sky')).display!=='none'&&getComputedStyle($('#sky canvas')).display!=='none'?'data-current':'')).join('')+'</div><div class="row"><button class="border" id="uploadWall">'+photo+'Elegir mi fondo</button><button class="border" id="themeSetting">Cambiar a modo '+(local.dark?'claro':'oscuro')+'</button></div><input hidden type="file" accept="image/*" id="chooseWall"><label>Atenuar fondo <output id="dimValue"></output><input type="range" min="5" max="95" value="'+local.dim+'" id="dim"></label><label class="toggle"><input type="checkbox" id="motion" '+(local.still?'':'checked')+'>Movimiento suave</label><p class="quiet">La imagen se adapta al fondo y se guarda en este navegador. Se respeta la preferencia del sistema de reducir movimiento.</p>')
+ const solid=local.skin==='solid',css=getComputedStyle(document.documentElement)
+ const sample=document.createElement('canvas').getContext('2d')
+ sample.fillStyle=css.getPropertyValue('--surface').trim()
+ sample.fillRect(0,0,1,1)
+ const alpha=Math.round(sample.getImageData(0,0,1,1).data[3]*100/255)
+ const readout=(id,v)=>$('#'+id+'Value').value=v+(id==='blurAmount'?' px':' %')
+ readout('dim',local.dim)
+ for(const [id,def] of [['accent',css.getPropertyValue('--accent').trim().replace(/^#(.)(.)(.)$/,'#$1$1$2$2$3$3')],['opacity',alpha],['blurAmount',parseFloat(css.getPropertyValue('--blur'))]]){
+ const el=$('#'+id);el.value=solid&&id!=='accent'?def:local[id]??def
+ if(id!=='accent'){el.disabled=solid;readout(id,el.value)}
+ el.oninput=()=>{if(id!=='accent')readout(id,el.value);local[id]=id==='accent'?el.value:+el.value;surface()};el.onchange=saveSettings
+ }
+ if(solid){
+  pref.querySelectorAll('.swatches button,#uploadWall,#dim,#motion').forEach(el=>el.disabled=true)
+  $('#skin').parentElement.insertAdjacentHTML('afterend','<p class="quiet">Enfoque usa paneles sólidos sin fondo. Elige Cristal para ajustar la transparencia y el fondo.</p>')
+ }
+ $('#resetSurface').onclick=()=>{for(const id of ['accent','opacity','blurAmount'])delete local[id];wallpaper();saveSettings();manage(3)}
+ $('#skin').value=local.skin||'classic'
+ $('#skin').onchange=e=>{local.skin=e.target.value;if(!local.dark&&['midnight','graphite','oled'].includes(local.skin))theme(true);wallpaper();saveSettings();manage(3)}
+ $('#artChoice').value=local.art||'eclipse';$('#artChoice').onchange=e=>{local.art=e.target.value;saveSettings();if($('.balance canvas'))balanceArt()}
  pref.querySelectorAll('canvas').forEach((c,i)=>field(c,i,true))
  $('#themeSetting').onclick=()=>{theme(true);manage(3)}
- $('#dim').oninput=e=>{local.dim=+e.target.value;document.documentElement.style.setProperty('--dim',local.dim/100)}
+ $('#dim').oninput=e=>{local.dim=+e.target.value;readout('dim',local.dim);document.documentElement.style.setProperty('--dim',local.dim/100)}
  $('#dim').onchange=saveSettings
  $('#motion').onchange=e=>{local.still=!e.target.checked;document.documentElement.classList.toggle('still',local.still);saveSettings()}
  $('#uploadWall').onclick=()=>$('#chooseWall').click()
@@ -759,10 +912,11 @@ function appearance(nav){
  }catch{alert('Prueba una imagen PNG o JPG.')}
  }
 }
-function pickWall(i){local.wall=i;delete local.photo;saveSettings();wallpaper();manage(3)}
+function pickWall(i){local.wall=i;local.showPreset=true;delete local.photo;saveSettings();wallpaper();manage(3)}
 
 function theme(toggle=false){
  let dark=document.documentElement.classList.toggle('dark',toggle?!document.documentElement.classList.contains('dark'):local.dark!==false)
+ if(!dark&&['midnight','graphite','oled'].includes(local.skin)){local.skin='classic';document.documentElement.dataset.skin='classic'}
  local.dark=dark;$('#theme').innerHTML=icon(dark?'sun':'moon');$('#theme').title=dark?'Modo claro':'Modo oscuro'
  if(toggle){persist();render()}
 }
@@ -930,7 +1084,7 @@ function weeklyData(){
 function weeklyReport(){
  const {d,f,prev,tips}=weeklyData()
  const label=weekStart===monday(MS)?'Semana en curso':'Semana cerrada'
- if(!rows.length)return '<section class="panel full"><h2>Sin operaciones · '+weekText(weekStart)+'</h2><p class="caption">Elige otra semana o registra una operación en este periodo.</p></section>'
+ if(!rows.length)return '<section class="panel full"><h2>Sin operaciones · '+weekText(weekStart)+'</h2><p class="caption">Elige otra semana o registra una operación en este periodo.</p></section>'+planWeek()
  return `<section id="weekly" class="panel full"><div class="heading"><h2>Revisión semanal</h2><button class="border" onclick="weeklyFile()">${icon('file')}Guardar TXT</button></div>
  <div class="caption">${label} · ${weekText(weekStart)} · ${safe(current().name)} · ${mode?'Backtest':'Real'}</div>
  <div class="trio">${metric('Sistema',amount(d.clean),d.clean.length+' dentro del plan',sign(sum(d.clean,value)))}${metric('Ejecución',adherence(rows),(rows.length-d.pending.length)+' de '+rows.length+' revisadas')}${metric('Frecuencia',f.later.length,'Entradas tras la primera')}</div>
@@ -939,7 +1093,7 @@ function weeklyReport(){
  <p class="caption">Cálculo automático con tus registros, de lunes a domingo por fecha NY. El sistema incluye solo decisiones marcadas dentro del plan. El cumplimiento excluye las pendientes.</p></section>
  <section class="panel full"><div class="heading"><h2>Semana anterior</h2><small>${weekText(weekStart-7*DAY)}</small></div>
  ${prev.length?comparisonTable([{label:'Anterior',items:prev},{label:'Seleccionada',items:rows}],'Periodo'):'<p class="caption">Sin registros en la semana anterior.</p>'}
- ${weekStart===monday(MS)?'<p class="caption">La semana seleccionada está incompleta.</p>':''}</section>`
+ ${weekStart===monday(MS)?'<p class="caption">La semana seleccionada está incompleta.</p>':''}</section>`+planWeek()
 }
 function weeklyFile(){
  const {tips,d,prev}=weeklyData()
@@ -951,6 +1105,7 @@ function insights(){
  return '<div class="full insightNav switch">'+insightLabels.map((text,i)=>btn(text,'insight='+i+';render()',insight===i)).join('')+'</div>'+[weeklyReport,systemReport,frequency,()=>simulator()+discipline()][insight]()
 }
 function render(){
+ if($('#peek'))$('#peek').hidden=true
  tabs[3]=mode?'Sesiones':'Cuentas'
  $('#account').title=mode?'Mis sesiones':'Mis cuentas'
  $('#title').parentElement.dataset.view=tabs[page]
@@ -962,17 +1117,18 @@ function render(){
  $('#tabs').innerHTML=tabs.map((s,i)=>btn(icon(['grid','list','layers','wallet','list'][i])+s,'go('+i+')',page===i)).join('')
  $('#title').textContent=tabs[page]
  $('#mode').innerHTML=['Real','Backtest'].map((s,i)=>btn(s,'switchMode('+i+')',mode===i)).join('')
- $('#ranges').classList.toggle('weeks',weekly());$('#ranges').innerHTML=weekly()?weekTools():[7,30,90,0].map(n=>btn(n?n+'D':'Todo','range='+n+';render()',range===n,'data-range')).join('')
+ $('#ranges').classList.toggle('weeks',weekly());$('#ranges').innerHTML=weekly()?weekTools():[7,30,90,0].map(n=>btn(n?n+'D':'Todo','customInterval=null;range='+n+';render()',!customInterval&&range===n,'data-range')).join('')+btn(customInterval?'Fechas':'…','dateFilter()',!!customInterval,'title="Elegir fechas" aria-label="Elegir fechas"')
  let wins=rows.filter(t=>t.r>0),loss=rows.filter(t=>t.r<0),g=sum(wins,value),l=-sum(loss,value),net=g-l,run=0,peak=0,dd=0
  for(let t of rows){run+=value(t);peak=Math.max(run,peak);dd=Math.max(dd,peak-run)}
  let stats=[['Resultado neto',fmt(net),sign(net)],['Acierto',wins.length+loss.length?(100*wins.length/(wins.length+loss.length)).toFixed(1)+'%':'—'],['Profit factor',l?(g/l).toFixed(2):'—'],['Decisiones',rows.length],['Media por trade',rows.length?fmt(net/rows.length):'—',sign(net)],['DD máx. periodo',fmt(-dd),dd?'neg':'']]
- $('#metrics').innerHTML='<div class="balance"><div class="row">Resultado neto'+units()+'</div><b>'+fmt(net)+'</b><canvas aria-hidden="true"></canvas></div>'+stats.slice(1).map(([k,v,c])=>'<div class="metric"><span>'+k+'</span><b class="'+(c||'')+'">'+v+'</b></div>').join('')
+ $('#metrics').innerHTML='<div class="balance"><div class="row">Resultado neto'+units()+'</div><b>'+fmt(net)+'</b><canvas aria-hidden="true"></canvas></div>'+dashboard().metrics.map(n=>[stats[n][1],stats[n][2],n]).map(([v,c,n])=>'<div class="metric" title="'+tips[n]+'"><span>'+metricNames[n]+'</span><b class="'+(c||'')+'">'+v+'</b></div>').join('')
  balanceArt()
  const welcome=page===0&&!all.length?'<section class="welcome"><div><b>Tu primera operación</b><small>Registra un trade o trae tu historial de ATAS o NinjaTrader.</small></div><button class="border" onclick="startImport()">Importar</button></section>':''
- $('#view').innerHTML=welcome+(consolidated()?scopeHelp():singleHelp())+(page===0?'<section class="panel" id="cal" aria-label="Calendario mensual"></section><section class="panel" id="chart"><div class="heading"><h2>Rendimiento</h2><small>'+(range?range+' días':'Histórico')+'</small></div><div class="plot"><canvas aria-label="Curva acumulada y resultado por operación"></canvas><div id="tooltip" hidden></div></div></section>'+strategies()+table(rows.slice(-5),true):page===1?table(rows,false):page===2?analysis():page===3?(mode?sessionsPanel():compare()+funding())+discipline():insights())
+ $('#view').innerHTML=welcome+reminders()+(page===0?'':consolidated()?scopeHelp():singleHelp())+(page===0?'<section class="panel" id="cal" aria-label="Calendario mensual"></section><section class="panel" id="chart"><div class="heading"><h2>Rendimiento</h2><small>' +period()+'</small></div><div class="plot"><canvas aria-label="Curva acumulada y resultado por operación"></canvas><div id="tooltip" hidden></div></div></section>'+strategies()+table(rows.slice(-5),true):page===1?table(rows,false):page===2?analysis():page===3?(mode?sessionsPanel():compare()+funding())+discipline():insights())
  drawSimulation()
  if(page===3)sparks()
- if(!page){calendar();plot();if(!rows.length)$('#strategies').innerHTML='<div class="empty">Registra tu primer trade para comparar modelos.</div>'}
+ if(page===1)searchTrades()
+ if(!page){organize();if(!rows.length)$('#strategies').innerHTML='<div class="empty">Registra tu primer trade para comparar modelos.</div>'}
 }
 function units(){return '<div class="switch">'+['R','$'].map((s,i)=>btn(s,"unit='"+s+"';render()",unit===s)).join('')+'</div>'}
 
@@ -981,20 +1137,20 @@ function calendar(){
  const weekend=inMonth.some(t=>[0,6].includes(new Date(t.date).getUTCDay())),cols=weekend?7:5,total=sum(inMonth,value)
  let h='<div class="heading"><div class="calTitle"><h2>'+title[0].toUpperCase()+title.slice(1)+' '+new Date(start).getUTCFullYear()+'</h2><b class="'+sign(total)+'">'+fmt(total)+'</b></div><div class="month">'+btn('Hoy','month=monthOf(end);calendar()')+btn(icon('prev'),'month--;calendar()',false,'aria-label="Mes anterior" '+(month<=monthOf("1970-01")?'disabled':''))+btn(icon('next'),'month++;calendar()',false,'aria-label="Mes siguiente" '+(month>=monthOf(end)?'disabled':''))+'</div></div><div class="calendar '+(weekend?'weekend':'')+'">'+['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].slice(0,cols).map(x=>'<small>'+x+'</small>').join('')+'<small class="weeklabel">Semana</small>'
  let week=0
- const mini=v=>fmt(v,2).replace(/\.00R$/,'R').replace(/(\.\d)0R$/,'$1R')
+ const mini=v=>fmt(Math.abs(v)<.005?0:v,2).replace(/\.00R$/,'R').replace(/(\.\d)0R$/,'$1R')
  for(let monday=start-((new Date(start).getUTCDay()+6)%7)*DAY;monday<stop;monday+=7*DAY){
  if(monday+(cols-1)*DAY<start)continue
  let trades=[]
  for(let j=monday;j<monday+cols*DAY;j+=DAY){
  if(j<start||j>=stop){h+='<div></div>';continue}
- let date=iso(j),a=inMonth.filter(t=>t.date===date),v=sum(a,value)
+ let date=iso(j),a=inMonth.filter(t=>t.date===date),v=sum(a,value),planned=on('plan')&&!mode&&hasPlan(date)
  trades.push(...a)
- h+='<button class="day '+sign(v)+(date===end?' today':date>end?' future':'')+'" '+(a.length?'style="--a:'+(.08+Math.min(.16,Math.abs(sum(a,t=>t.r))*.036))+'" onclick="day('+j+')"':'disabled')+'><small>'+new Date(j).getUTCDate()+'</small>'+(a.length?'<strong>'+mini(v)+'</strong><em>'+a.length+(a.length===1?' trade':' trades')+'</em>':'')+'</button>'
+ h+='<button '+(a.length?'data-date="'+date+'" ':'')+'class="day '+sign(v)+(date===end?' today':date>end?' future':'')+'" '+(a.length?'style="--a:'+(.08+Math.min(.16,Math.abs(sum(a,t=>t.r))*.036))+'" onclick="'+(on('plan')&&!mode?'dayPlan(\''+date+'\')':'day('+j+')')+'"':planned?'onclick="dayPlan(\''+date+'\')"':'disabled')+'><small>'+new Date(j).getUTCDate()+'</small>'+(a.some(t=>t.auto)?'<i class="autoDot" title="Por revisar"></i>':'')+(planned?'<i class="plan" title="Tiene plan del día"></i>':'')+(a.length?'<strong>'+mini(v)+'</strong><em>'+a.length+(a.length===1?' trade':' trades')+'</em>':'')+'</button>'
  }
  const net=sum(trades,value)
  h+='<button class="total '+sign(net)+'" '+(trades.length?'onclick="openWeek('+monday+')"':'disabled')+'><small>Sem. '+(++week)+'</small>'+(trades.length?'<strong>'+mini(net)+'</strong><em>'+trades.length+' trades</em>':'')+'</button>'
  }
- $('#cal').innerHTML=h+'</div>'
+ $('#cal').innerHTML=h+'</div>';previews()
 }
 function openWeek(ms){listing('Semana · '+dateLabel(iso(ms)),all.filter(t=>t.date>=iso(ms)&&t.date<iso(ms+7*DAY)&&monthOf(t.date)===month))}
 function plot(){
@@ -1023,12 +1179,12 @@ function plot(){
  ro=new ResizeObserver(draw);ro.observe(canvas);draw()
 }
 function table(data,brief){
- return '<section class="panel full"><div class="heading"><h2>'+(brief?'Últimas operaciones':'Historial · '+data.length)+'</h2>'+(brief?btn('Ver todas '+icon('long'),'go(1)'):'<div class="row"><button class="border" onclick="startImport()">Importar</button>'+units()+'</div>')+'</div><table><thead><tr><th>Fecha</th><th>Activo</th><th>Lado</th><th class="optional">Modelo</th><th class="optional">'+(mode?'Sesión':'Cuentas')+'</th><th class="optional">Disciplina</th><th>Resultado</th></tr></thead><tbody>'+[...data].reverse().map(t=>'<tr onclick="detail('+t.id+')"><td><button>'+dateLabel(t.date)+'</button><small>'+t.time+'</small></td><td>'+t.sym+'</td><td class="'+(t.side==='Long'?'pos':'neg')+'">'+icon(t.side.toLowerCase())+' '+t.side+'</td><td class="optional">'+safe(setups[t.k])+'</td><td class="optional">'+(t.executions.length>1?t.executions.length+(mode?' sesiones':' cuentas'):safe(books()[t.executions[0].account].name))+'</td><td class="optional '+(t.review===2?'reviewText':'')+'">'+reviewLabels[t.review]+'</td><td class="'+sign(t.r)+'">'+fmt(value(t))+'</td></tr>').join('')+'</tbody></table></section>'
+ return '<section class="panel full"><div class="heading"><h2>'+(brief?'Últimas operaciones':'Historial · '+data.length)+'</h2>'+(brief?btn('Ver todas '+icon('long'),'go(1)'):'<div class="row"><button class="border" onclick="quickReview()">Revisión rápida</button><button class="border" onclick="startImport()">Importar</button>'+units()+'</div>')+'</div><table><thead><tr><th>Fecha</th><th>Activo</th><th>Lado</th><th class="optional">Modelo</th><th class="optional">'+(mode?'Sesión':'Cuentas')+'</th><th class="optional">Disciplina</th><th>Resultado</th></tr></thead><tbody>'+[...data].reverse().map(t=>'<tr onclick="detail('+t.id+')"><td><button>'+dateLabel(t.date)+'</button><small>'+t.time+'</small></td><td>'+t.sym+'</td><td class="'+(t.side==='Long'?'pos':'neg')+'">'+icon(t.side.toLowerCase())+' '+t.side+'</td><td class="optional">'+safe(setups[t.k])+'</td><td class="optional">'+(t.executions.length>1?t.executions.length+(mode?' sesiones':' cuentas'):safe(books()[t.executions[0].account].name))+'</td><td class="optional '+(t.review===2?'reviewText':'')+'">'+reviewLabels[t.review]+'</td><td class="'+sign(t.r)+'">'+fmt(value(t))+'</td></tr>').join('')+'</tbody></table></section>'
 }
 function strategies(){
  let list=setups.map((name,k)=>{let a=rows.filter(t=>t.k===k);return {name,k,n:a.length,v:sum(a,value)}}).filter(t=>t.n).sort((a,b)=>b.v-a.v)
  let max=Math.max(...list.map(t=>Math.abs(t.v)),1)
- return '<section class="panel"><div class="heading"><h2>Por modelo</h2>'+btn('Escenarios '+icon('long'),'go(2)')+'</div><div id="strategies">'+list.map(t=>'<button class="strategy" onclick="group('+t.k+',0)"><span>'+safe(t.name)+'<small>'+t.n+(t.n===1?' trade':' trades')+'</small></span><b class="'+sign(t.v)+'">'+fmt(t.v)+'</b><span class="track"><i class="'+sign(t.v)+'" style="width:'+Math.abs(t.v)/max*100+'%"></i></span></button>').join('')+'</div></section>'
+ return '<section class="panel"><div class="heading"><h2>Por modelo</h2>'+btn('Análisis '+icon('long'),'go(2)')+'</div><div id="strategies">'+list.map(t=>'<button class="strategy" onclick="group('+t.k+',0)"><span>'+safe(t.name)+'<small>'+t.n+(t.n===1?' trade':' trades')+'</small></span><b class="'+sign(t.v)+'">'+fmt(t.v)+'</b><span class="track"><i class="'+sign(t.v)+'" style="width:'+Math.abs(t.v)/max*100+'%"></i></span></button>').join('')+'</div></section>'
 }
 function evidence(i,k=-1){
  const sample=rows.filter(t=>k<0||t.k===k)
@@ -1046,30 +1202,71 @@ function confluences(){
  return '<section class="panel full" id="signals"><div class="heading"><h2>Confluencias</h2></div><table><thead><tr><th>Señal</th><th>Trades</th><th>Media</th><th>Neto</th></tr></thead><tbody>'+items+'</tbody></table><p class="sub" style="margin-top:16px">Una operación puede tener varias confluencias. Los resultados de las filas se superponen.</p></section>'
 }
 function analysis(){
+ drills=[]
  let a=scenarios.map((s,i)=>{let group=rows.filter(t=>t.sc===i),v=sum(group,value);return group.length?'<tr onclick="group('+i+',1)"><td><button>'+safe(s)+'</button></td><td>'+group.length+'</td><td>'+fmt(v/group.length)+'</td><td class="'+sign(v)+'">'+fmt(v)+'</td></tr>':''}).join('')
- return '<section class="panel"><div class="heading"><h2>Escenario del trade</h2>'+units()+'</div><table><thead><tr><th>Escenario</th><th>Trades</th><th>Media</th><th>Neto</th></tr></thead><tbody>'+a+'</tbody></table><p class="sub" style="margin-top:20px">Selecciona un escenario para revisar sus operaciones.</p></section>'+strategies()+confluences()
+ return '<section class="panel"><div class="heading"><h2>Escenario del trade</h2>'+units()+'</div><table><thead><tr><th>Escenario</th><th>Trades</th><th>Media</th><th>Neto</th></tr></thead><tbody>'+a+'</tbody></table><p class="sub" style="margin-top:20px">Selecciona un escenario para revisar sus operaciones.</p></section>'+strategies()+confluences()+executionReport()
 }
+let navStack=[],navCurrent=null,navBack=false
+function nav(key,fn){
+ if(!navBack&&modal.open&&navCurrent&&navCurrent.key!==key)navStack.push(navCurrent)
+ navCurrent={key,fn};navBack=false
+}
+let lastBack=0
+function goBack(){
+ if(Date.now()-lastBack<300)return;lastBack=Date.now()
+ if(document.querySelector('dialog.zoom[open]')){document.querySelector('dialog.zoom[open]').close();return}
+ if(pref.open){pref.close();return}
+ if(!modal.open)return
+ const prev=navStack.pop()
+ if(!prev){modal.close();return}
+ navBack=true;prev.fn()
+}
+modal.addEventListener('close',()=>{navStack=[];navCurrent=null})
+window.addEventListener('mouseup',e=>{if(e.button===3){e.preventDefault();goBack()}})
+window.addEventListener('keydown',e=>{if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();goBack();return}const z=document.querySelector('dialog.zoom[open]');if(z&&z.step&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();z.step(e.key==='ArrowLeft'?-1:1)}})
 function popup(title,html){
- modal.innerHTML='<div class="row"><h2>'+safe(title)+'</h2>'+btn(icon('close'),'modal.close()',false,'aria-label="Cerrar"')+'</div>'+html
+ if($('#peek'))$('#peek').hidden=true
+ modal.onpaste=null
+ modal.innerHTML='<div class="row">'+(navStack.length?btn(icon('prev'),'goBack()',false,'aria-label="Volver"'):'')+'<h2 style="flex:1">'+safe(title)+'</h2>'+btn(icon('close'),'modal.close()',false,'aria-label="Cerrar"')+'</div>'+html
  if(!modal.open)modal.showModal();modal.scrollTop=0
 }
 function listing(title,a){
+ nav('list:'+title,()=>listing(title,a))
  popup(title,'<p>'+a.length+' operaciones · '+fmt(sum(a,value))+'</p>'+a.slice().reverse().map(t=>'<button class="entry" onclick="detail('+t.id+')"><span>'+dateLabel(t.date)+' · '+t.time+' · '+t.sym+' '+t.side+'</span><b class="'+sign(t.r)+'">'+fmt(value(t))+' ›</b></button>').join(''))
 }
-function day(ms){listing(dateLabel(iso(ms))+' · '+(mode?'Backtest':'Real'),all.filter(t=>t.date===iso(ms)))}
+function day(ms){listing(dateLabel(iso(ms))+' · '+(mode?'Backtest':'Real'),all.filter(t=>t.date===iso(ms)));if(on('plan')&&!mode)modal.insertAdjacentHTML('beforeend','<button class="border" style="margin-top:14px;width:100%" onclick="dayPlan(\''+iso(ms)+'\')">'+icon('file')+'Plan del día</button>')}
 function group(i,s){listing((s?scenarios:setups)[i],rows.filter(t=>(s?t.sc:t.k)===i))}
 function detail(id){
- let t=all.find(t=>t.id===id)
- popup(t.sym+' · '+t.side,'<div class="row"><small>'+dateLabel(t.date)+' · '+t.time+' NY</small><h1 class="'+sign(t.r)+'">'+fmt(value(t))+'</h1></div>'+(t.image?'<img class="preview shot" alt="Captura del trade" title="Clic para ver en grande">':'')+[['Modelo',setups[t.k]],['Escenario',scenarios[t.sc]],['Riesgo inicial',money(t.risk).replace('+','')],['Resultado neto',money(cash(t))+' · '+num(t.r)+'R']].map(([s,v])=>'<div class="row item">'+s+'<strong>'+safe(v)+'</strong></div>').join('') +tradeBreakdown(t)+'<div class="tags">'+tagNames(t).map(s=>'<span class="tag">'+safe(s)+'</span>').join('')+'</div><p class="txt">'+safe(t.note)+'</p>')
- modal.insertAdjacentHTML('beforeend','<div class="row"><button class="border" onclick="share('+id+')">Compartir</button><button class="border" onclick="tradeForm('+id+')">Editar operación</button><button class="neg" onclick="removeTrade('+id+')">Eliminar</button></div>')
- if(t.image){const im=$('.preview');im.src=t.image;im.onclick=()=>{const z=document.createElement('dialog');z.className='zoom';z.innerHTML='<img alt="Captura del trade">';z.firstChild.src=t.image;z.onclick=()=>z.close();z.onclose=()=>z.remove();document.body.append(z);z.showModal()}}
+ nav('trade:'+id,()=>detail(id))
+ let t=all.find(t=>t.id===id)||project(-1).find(t=>t.id===id)
+ popup(t.sym+' · '+t.side,'<div class="row"><small>'+dateLabel(t.date)+' · '+t.time+' NY</small><h1 class="'+sign(t.r)+'">'+fmt(value(t))+'</h1></div>'+picsBlock(tradePics(t))+[['Modelo',setups[t.k]],['Escenario',scenarios[t.sc]],['Riesgo inicial',money(t.risk).replace('+','')],['Resultado neto',money(cash(t))+' · '+num(t.r)+'R']].map(([s,v])=>'<div class="row item">'+s+'<strong>'+safe(v)+'</strong></div>').join('') +tradeBreakdown(t)+'<div class="tags">'+tagNames(t).map(s=>'<span class="tag">'+safe(s)+'</span>').join('')+'</div><p class="txt">'+safe(t.note)+'</p>'+extras(t))
+ if(t.auto)modal.querySelector('.row small').insertAdjacentHTML('afterend','<span class="pill">Automático · por revisar</span>')
+ fillGallery('g-shots',t.shots)
+ modal.insertAdjacentHTML('beforeend','<div class="row">'+(on('plan')&&hasPlan(t.date)?'<button class="border" onclick="dayPlan(\''+t.date+'\')">Plan del día</button>':'')+'<button class="border" onclick="share('+id+')">Compartir</button><button class="border" onclick="tradeForm('+id+')">Editar operación</button><button class="neg" onclick="removeTrade('+id+')">Eliminar</button></div>')
+ fillPics(tradePics(t))
  $('#review').onchange=reviewToggle;reviewToggle()
- $('#saveReview').onclick=()=>{local.reviews[id]=+$('#review').value;local.reasons[id]=local.reviews[id]===2?$('#reason').value.trim():'';saveSettings();render();modal.close();toast('Evaluación actualizada')}
+ $('#saveReview').onclick=()=>{const own=local.trades.find(x=>x.id===id);if(own)delete own.auto;local.reviews[id]=+$('#review').value;local.reasons[id]=local.reviews[id]===2?$('#reason').value.trim():'';saveSettings();render();modal.close();toast('Evaluación actualizada')}
+}
+function picsBlock(ps){
+ if(!ps.length)return ''
+ if(ps.length===1)return '<img class="preview shot" data-z="0" alt="Captura del trade" title="Clic para ver en grande">'
+ return '<div class="pair2" style="margin:4px 0 12px"><figure><figcaption>Entrada</figcaption><img data-z="0" alt="Entrada"></figure><figure><figcaption>Cómo terminó</figcaption><img data-z="'+(ps.length-1)+'" alt="Cómo terminó"></figure></div>'
+}
+function fillPics(ps){modal.querySelectorAll('img[data-z]').forEach(im=>{const p=ps[+im.dataset.z];if(!p)return;im.src=p.src;im.onclick=()=>zoom(p.src,ps)})}
+function extras(t){
+ let h=''
+ if(on('feelings'))h+='<div class="sect">Sentimientos</div>'+(t.feel?.trim()?'<p class="txt feel" style="margin:0">'+safe(t.feel)+'</p>':'<p class="quiet" style="margin:0">Sin registrar. Agrégalos en Editar operación.</p>')
+ if(on('screen')&&(t.shots?.length||t.screen&&Object.keys(t.screen).length)){
+  h+='<div class="sect">Pantalla</div>'+(t.shots?.length?gallery(t.shots,'g-shots'):'')
+  if(t.screen&&Object.keys(t.screen).length)h+='<details class="screen"><summary>Datos de pantalla</summary>'+kv(t.screen)+'</details>'
+ }
+ return h
 }
 function options(a,selected){return a.map((s,i)=>local.hidden[catalogs.indexOf(a)].includes(i)?'':'<option value="'+i+'" '+(i===selected?'selected':'')+'>'+safe(s)+'</option>').join('')}
 function replicaControls(){
- const primary=view.current<0||page===3?0:view.current
- return `<div class="wide accountSelect"><label>${mode?"Sesión de backtest":"Cuenta de referencia"}<select id="mainAcct">${books().map((a,i)=>'<option value="'+i+'" '+(i===primary?'selected':'')+'>'+safe(a.name)+'</option>').join('')}</select></label></div>`
+ let primary=view.current<0||page===3?books().findIndex(a=>!a.archived):view.current
+ if(primary<0)primary=0
+ return `<div class="wide accountSelect"><label>${mode?"Sesión de backtest":"Cuenta de referencia"}<select id="mainAcct">${books().map((a,i)=>shown(a,i)||i===primary?'<option value="'+i+'" '+(i===primary?'selected':'')+'>'+safe(a.name)+'</option>':'').join('')}</select></label></div>`
 }
 function setupReplicas(net,risk,readR){
  const main=$('#mainAcct'),target=$('#copies'),totals=$('#copyTotal')
@@ -1094,7 +1291,7 @@ function setupReplicas(net,risk,readR){
  drafts.set(+row.dataset.id,{on:row.querySelector('[type=checkbox]').checked,size:row.querySelector('.size').value,net:amount.dataset.manual?amount.value:null})
  }
  target.innerHTML=mode?"":books().map((a,i)=>{
- if(i===+main.value)return ''
+ if(i===+main.value||!shown(a,i))return ''
  let d=drafts.get(i)
  return `<div class="leg" data-id="${i}"><label class="toggle"><input type="checkbox" ${d?.on?'checked':''}>${safe(a.name)}</label>
  <div class="legInputs"><label>Riesgo USD<input class="size" required type="number" min=".01" step=".01" value="${d?.size??a.risk}"></label>
@@ -1118,10 +1315,12 @@ function setupReplicas(net,risk,readR){
 }
 function removeTrade(id){
  if(!confirm('¿Eliminar la decisión y sus réplicas?'))return
- local.trades=local.trades.filter(t=>t.id!==id);delete local.reasons[id];delete local.reviews[id];persist();modal.close();render()
+ const undo=tradeUndo(id);local.trades=local.trades.filter(t=>t.id!==id);delete local.reasons[id];delete local.reviews[id];persist();modal.close();render();undo('Trade eliminado')
 }
 function tradeForm(id){
+ nav('form:'+id,()=>tradeForm(id))
  const old=local.trades.find(t=>t.id===id)
+ keepAccounts=new Set(old?.executions.map(e=>e.account)||[])
  popup((old?'Editar operación · ':'Registrar trade · ')+(mode?'Backtest':'Real'),`<div class="row"><strong class="quiet" style="overflow-wrap:anywhere">${consolidated()?allName():safe(current().name)}</strong><button type="button" class="config" onclick="manage()">${icon('tune')}Personalizar</button></div><form class="fields" id="add">
  ${replicaControls()}<div class="four wide">
   <label>Fecha<input required type="date" min="1970-01-01" max="${end}" value="${end}" name="date"></label>
@@ -1137,10 +1336,10 @@ function tradeForm(id){
   <label>Riesgo inicial (USD)<input name="risk" type="number" step=".01" required min=".01" value="${current().risk}"></label>
   <output class="wide" id="conversion" aria-live="polite"></output>
  </div>
- <div class="wide" ${mode?"hidden":""}><strong>Replicar en otras cuentas</strong><div id="copies"></div><div class="quiet">Se propone la misma R. Ajusta cada neto si cambió la ejecución.</div><output id="copyTotal"></output></div><label>Modelo<select name="k">${options(setups,4)}</select></label><label>Escenario opcional<select name="sc">${options(scenarios,4)}</select></label>
+ <details class="wide report" ${mode?"hidden":""} ${old?.executions?.length>1?"open":""}><summary>Replicar en otras cuentas</summary><div id="copies"></div><div class="quiet">Se propone la misma R. Ajusta cada neto si cambió la ejecución.</div><output id="copyTotal"></output></details><label class="wide">Modelo<select name="k">${options(setups,4)}</select></label><details class="wide report" ${old?"open":""}><summary>Escenario y confluencias</summary><label>Escenario opcional<select name="sc">${options(scenarios,4)}</select></label>
  <div class="wide legend">Confluencias<div class="tags">${chipHTML(new Set(old?.ids))}</div></div>
- ${reviewInput()}${errorInput()}<label class="wide">Notas<textarea name="note" rows="2" placeholder="¿Qué viste o qué harías distinto?"></textarea></label>
- <div class="wide"><div class="drop" tabindex="0"><span>${photo} Pega con Ctrl + V o arrastra aquí</span><button id="choose" type="button">Elegir imagen</button><input id="pic" hidden type="file" accept="image/*"></div><div id="preview"></div></div>
+ </details><details class="wide report" ${old?"open":""}><summary>Ejecución y notas</summary>${reviewInput()}${errorInput()}<label class="wide">Notas<textarea name="note" rows="2" placeholder="¿Qué viste o qué harías distinto?"></textarea></label>${on('feelings')?'<label class="wide">Sentimientos<textarea name="feel" rows="3" placeholder="Antes, durante y después: ¿cómo te sentiste?"></textarea></label>':''}
+ </details><div class="wide"><div class="drop" tabindex="0"><span>${photo} Pega con Ctrl + V o arrastra aquí</span><button id="choose" type="button">Elegir imagen</button><input id="pic" hidden type="file" accept="image/*"></div><div id="preview"></div></div>
  <button type="submit" class="wide primary">Guardar operación</button></form>`)
  $('#review').onchange=reviewToggle;reviewToggle()
  const net=$('#net'),risk=$('[name=risk]'),out=$('#conversion'),switches=[...document.querySelectorAll('#inputUnits button')]
@@ -1174,8 +1373,9 @@ function tradeForm(id){
  if(old){
  const first=old.executions[0], main=$('#mainAcct')
  main.value=first.account;main.onchange()
- for(const key of ['date','time','sym','side','sc','k','note']){
+ for(const key of ['date','time','sym','side','sc','k','note','feel']){
  const el=form.elements[key]
+ if(!el)continue
  if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value==old[key]))el.add(new Option(key==='sym'?old.sym:(key==='sc'?scenarios:setups)[old[key]],old[key]))
  el.value=old[key]??''
  }
@@ -1189,12 +1389,166 @@ function tradeForm(id){
  update()
  if(old.image){image=old.image;preview.innerHTML='<img class="preview"><button type="button">Quitar captura</button>';preview.firstChild.src=image;preview.lastChild.onclick=()=>{image='';preview.innerHTML=''}}
  }
- form.onsubmit=e=>{e.preventDefault();if(busy||exact===null)return;let v=Object.fromEntries(new FormData(form));const executions=replicas.collect();if(executions.some(l=>!Number.isFinite(l.net)||!(l.risk>0)))return;const obj={...v,id:id??Date.now(),mode,image,ids:[...new Set([...chosenTags(),...(old?.ids||[]).filter(i=>local.hidden[2].includes(i))])],executions,review:+v.review,k:+v.k,sc:+v.sc};if(old){if(old.time!==v.time)old.seconds="00";Object.assign(old,obj);delete local.reviews[id];delete local.reasons[id]}else local.trades.push(obj);if(page===3)view.current=-1;else if(!consolidated()&&!executions.some(l=>l.account===view.current))view.current=executions[0].account;let ok=persist();if(range&&Date.parse(v.date)<=MS-range*DAY)range=0;month=monthOf(v.date);modal.close();go(0);toast(ok?'1 decisión · '+executions.length+(executions.length===1?' ejecución':' ejecuciones'):'Solo en esta sesión. Almacenamiento lleno o bloqueado.')}
+ const finishDraft=old?()=>{}:bindDraft(form,()=>({image,inR}),draft=>{change(draft.inR);net.value=draft.net;update();if(draft.image){image=draft.image;preview.innerHTML='<img class="preview"><button type="button">Quitar captura</button>';preview.firstChild.src=image;preview.lastChild.onclick=()=>{image='';preview.innerHTML=''}}})
+ form.onsubmit=e=>{e.preventDefault();if(busy||exact===null)return;let v=Object.fromEntries(new FormData(form));const executions=replicas.collect();if(executions.some(l=>!Number.isFinite(l.net)||!(l.risk>0)))return;const undo=old?tradeUndo(id):null;const obj={...v,id:id??Date.now(),mode,image,ids:[...new Set([...chosenTags(),...(old?.ids||[]).filter(i=>local.hidden[2].includes(i))])],executions,review:+v.review,k:+v.k,sc:+v.sc};if(old){if(old.time!==v.time)old.seconds="00";Object.assign(old,obj);delete old.auto;delete local.reviews[id];delete local.reasons[id]}else local.trades.push(obj);if(page===3)view.current=-1;else if(!consolidated()&&!executions.some(l=>l.account===view.current))view.current=executions[0].account;let ok=persist();if(ok)finishDraft(v);if(range&&Date.parse(v.date)<=MS-range*DAY)range=0;if(customInterval&&!inPeriod(obj))customInterval=null;month=monthOf(v.date);modal.close();go(0);if(ok&&undo)return undo('Trade actualizado');toast(ok?'1 decisión · '+executions.length+(executions.length===1?' ejecución':' ejecuciones'):'Solo en esta sesión. Almacenamiento lleno o bloqueado.')}
 }
 function plan(){
+ if(on('plan'))return dayPlan(end)
  if(page===3||view.current===-1){accounts();pref.querySelector('h2').textContent=mode?'Elige una sesión para el premarket':'Elige una cuenta para el premarket';pref.querySelector('[data-account="-1"]').remove();pref.querySelectorAll('[data-account]').forEach(el=>el.onclick=()=>{selectAccount(+el.dataset.account);plan()});return}let key=opKey()
- popup('Premarket · '+current().name,'<p>15 de diciembre · '+(mode?'Backtest':'Real')+'<br>Si ya operaste, puedes registrar el trade directamente.</p><form class="fields"><label class="wide">Escenarios y niveles<textarea rows="7" name="notes" placeholder="01 · Si vuelve al borde del perfil…">'+safe(local.plans[key])+'</textarea></label><button class="wide primary">Guardar plan</button></form>')
+ popup('Premarket · '+current().name,'<p>'+dateLabel(end)+' · '+(mode?'Backtest':'Real')+'<br>Si ya operaste, puedes registrar el trade directamente.</p><form class="fields"><label class="wide">Escenarios y niveles<textarea rows="7" name="notes" placeholder="01 · Si vuelve al borde del perfil…">'+safe(local.plans[key])+'</textarea></label><button class="wide primary">Guardar plan</button></form>')
  $('dialog form').onsubmit=e=>{e.preventDefault();local.plans[key]=$('dialog textarea').value;let ok=persist();modal.close();toast(ok?'Plan guardado':'Solo en esta sesión')}
+}
+const scenarioKeys=[['primaryScenario','01'],['scenario02','02'],['secondaryScenario','ALT']]
+const playedNames={'01':'Escenario 01','02':'Escenario 02','alt':'Alternativo','ninguno':'Ninguno'}
+const sideClass=s=>/compra|long|alcista/i.test(s||'')?'up':/venta|short|bajista/i.test(s||'')?'down':''
+const lines=v=>Array.isArray(v)?v.join('\n'):v||''
+const tddTook=t=>/^s[ií]/i.test(String(t?.tomado||'').trim())
+const tddR=t=>{if(!t)return null;if(Number.isFinite(+t.rPosible)&&t.rPosible!=='')return +t.rPosible;const m=/[~≈]?\s*(\d+(?:\.\d+)?)\s*R\b/.exec(String(t.resultado||''));return m?+m[1]:null}
+function tddCard(t){
+ if(!t||typeof t!=='object')return ''
+ const took=tddTook(t),r=tddR(t),shown=['escenario','tomado','lado','entrada','stop','objetivos','horaNY','resultado','rPosible','queSeDio','queFalto','leccion','confluencias','entryImage','exitImage','imagenes']
+ const row=(k,v)=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)?'<div class="item"><span>'+k+'</span><strong class="txt">'+safe(plain(v))+'</strong></div>':''
+ const rest=Object.fromEntries(Object.entries(t).filter(([k])=>!shown.includes(k)))
+ return '<div class="scen tdd"><div class="row"><b>'+safe(t.escenario?'Escenario '+t.escenario:'Trade del día')+(t.lado?' · '+safe(t.lado):'')+(r!=null?' · '+num(r)+'R':'')+'</b><span class="chip '+(took?'up':'down')+'">'+(took?'Lo tomaste':'Oportunidad perdida')+'</span></div>'
+  +(t.entryImage||t.exitImage?'<div class="pair2" style="margin:10px 0">'+(t.entryImage?'<figure><figcaption>Entrada</figcaption><img id="tddIn" alt="Entrada del trade del día"></figure>':'')+(t.exitImage?'<figure><figcaption>Hasta dónde llegó</figcaption><img id="tddOut" alt="Objetivo del trade del día"></figure>':'')+'</div>':'')
+  +'<div class="kv">'+row('Entrada',t.entrada)+row('Stop',t.stop)+row('Objetivos',t.objetivos)+row('Hora NY',t.horaNY)+row('Resultado',t.resultado)+row('Qué se dio',t.queSeDio)+row(took?'Cómo lo tomaste':'Qué faltó',took?t.tomado:t.queFalto||t.tomado)+row('Lección',t.leccion)+'</div>'
+  +(t.confluencias?.length?'<div class="tags" style="margin-top:8px">'+[].concat(t.confluencias).map(c=>'<span class="tag">'+safe(c)+'</span>').join('')+'</div>':'')
+  +(Object.keys(rest).length?'<details class="screen"><summary>Más datos</summary>'+kv(rest)+'</details>':'')+'</div>'
+}
+function missed(days){
+ const list=days.map(d=>[d,local.days[d]?.tradeDelDia]).filter(([,t])=>t&&typeof t==='object')
+ const lost=list.filter(([,t])=>!tddTook(t))
+ return {total:list.length,lost,took:list.length-lost.length,r:Math.round(lost.reduce((a,[,t])=>a+(tddR(t)||0),0)*100)/100}
+}
+function hasPlan(date){const d=local.days[date];return !!d&&Object.values(d).some(v=>v&&(typeof v!=='object'||Object.keys(v).length))}
+function dayPlan(date,pick=0){
+ nav('plan:'+date,()=>dayPlan(date,pick))
+ const d=local.days[date]||{},dates=[...new Set([...Object.keys(local.days).filter(hasPlan),...all.filter(t=>t.mode===0).map(t=>t.date)])].sort()
+ const prev=dates.filter(x=>x<date).at(-1),next=dates.filter(x=>x>date)[0],played=String(d.scenarioPlayed||'').toLowerCase()
+ const fold=(title,html,open=false,extra='')=>html?'<details class="fold"'+(open?' open':'')+'><summary><span>'+title+extra+'</span></summary><div>'+html+'</div></details>':''
+ const para=v=>v?'<p class="txt" style="color:var(--text);margin:0;line-height:1.55">'+safe(v)+'</p>':''
+ const items=a=>Array.isArray(a)&&a.length?a.map(x=>'<div class="item txt">'+safe(plain(x))+'</div>').join(''):''
+ const sc=scenarioKeys.filter(([k])=>d[k]?.setup||d[k]?.levels).map(([k,n])=>{
+  const s=d[k],hit=played===n.toLowerCase()
+  return '<div class="scen'+(hit?' played':'')+'"><div class="row"><b>'+n+(hit?' · se dio':'')+'</b>'+(s.side?'<span class="chip '+sideClass(s.side)+'">'+safe(s.side)+'</span>':'')+'</div>'+[s.setup,s.levels,s.why&&'Por qué: '+s.why].filter(Boolean).map(x=>'<p class="txt">'+safe(x)+'</p>').join('')+(s.confluences?.length?'<div class="tags">'+s.confluences.map(c=>'<span class="tag">'+safe(c)+'</span>').join('')+'</div>':'')+'</div>'
+ }).join('')+(d.invalidation?'<div class="sect">Se invalida si</div>'+para(d.invalidation):'')
+ const trades=all.filter(t=>t.date===date&&t.mode===0)
+ pick=Math.min(pick,Math.max(0,trades.length-1))
+ const t=trades[pick]
+ // Arriba: la imagen del trade (pestañas si hubo varios); sin trades, la imagen de lo que se dio.
+ let top=''
+ if(t)top=(trades.length>1?'<div class="chooseRow tradeTabs">'+trades.map((x,i)=>'<button class="'+(i===pick?'active':'')+'" onclick="dayPlan(\''+date+'\','+i+')">Trade '+(i+1)+' · '+x.time+'</button>').join('')+'</div>':'')
+  +'<div class="hero">'+(t.image&&t.shots?.length?'<div class="pair2"><figure><figcaption>Entrada</figcaption><img id="heroImg" alt="Entrada del trade"></figure><figure><figcaption>Cómo terminó</figcaption><img id="heroEnd" alt="Cierre del trade"></figure></div>':t.image||t.shots?.length?'<img id="heroImg" alt="Captura del trade">':'<p class="quiet">Este trade no tiene captura.</p>')
+  +'<div class="row"><span><b class="'+(t.side==='Long'?'pos':'neg')+'">'+t.side+'</b> · '+safe(t.sym)+' · '+t.time+' NY · '+safe(scenarios[t.sc])+(t.auto?' · <span class="pill">por revisar</span>':'')+'</span><b class="'+sign(t.net)+'">'+money(t.net)+' · '+num(t.r)+'R</b></div>'
+  +'<div class="row"><span class="quiet">'+safe(t.legs.map(e=>books()[e.account]?.name).join(' · '))+'</span><button class="primary" onclick="share('+t.id+')">Compartir</button><button class="border" onclick="detail('+t.id+')">Abrir trade ›</button></div></div>'
+ else if(d.postmarketImages?.length)top='<div class="hero"><img id="heroImg" alt="Lo que se dio"><p class="quiet">Sin trades registrados. Imagen del cierre.</p></div>'
+ const close=(played?'<div class="item">Escenario que se dio <strong>'+safe(playedNames[played]||d.scenarioPlayed)+'</strong></div>':'')+para(d.postmarket)+(d.postmarketImages?.length?gallery(d.postmarketImages,'g-post'):'')
+ const body=top+(hasPlan(date)
+  ?fold('Lectura',para(d.premarket),false,d.bias?' · <span class="chip '+sideClass(d.bias)+'">'+safe(d.bias)+'</span>':'')+fold('Contexto',items(d.context))+fold('Escenarios',sc,true)+fold('Trade del día según tu plan',tddCard(d.tradeDelDia),true)+fold('Lo que se dio',close||'<p class="quiet" style="margin:0">Aún sin cierre.</p>',!!close)+fold('Niveles clave',items(d.keyLevels))+fold('Gamma',para(d.gammaExposure))+fold('Capturas del premarket',d.premarketImages?.length?gallery(d.premarketImages,'g-pre'):'')+fold('Por confirmar',items(d.ambiguities))
+  :'<p>Sin plan para este día. Escríbelo aquí o díctaselo a tu IA.</p>')
+ popup(trades.length?'Resumen del día':'Plan del día','<div class="plan"><div class="row"><button '+(prev?'onclick="dayPlan(\''+prev+'\')"':'disabled')+' aria-label="Día anterior">'+icon('prev')+'</button><input type="date" id="planDate" value="'+date+'" max="'+end+'" style="width:auto"><button '+(next?'onclick="dayPlan(\''+next+'\')"':'disabled')+' aria-label="Día siguiente">'+icon('next')+'</button></div>'+(t?'<div class="row dayNet"><span>'+safe(current().name)+' · '+trades.length+(trades.length===1?' trade':' trades')+'</span><b class="'+sign(sum(trades,cash))+'">'+money(sum(trades,cash))+' · '+num(sum(trades,x=>x.r))+'R</b></div>':'')+body
+  +'<div class="row" style="margin-top:18px"><span></span><button class="primary" onclick="editDay(\''+date+'\')">'+(hasPlan(date)?'Editar plan':'Escribir plan')+'</button></div></div>')
+ $('#planDate').onchange=e=>{if(e.target.value)dayPlan(e.target.value)}
+ const hp=t?tradePics(t):(d.postmarketImages||[]).map((r,k)=>({src:pic(r),label:'Captura '+(k+1)}))
+ const hero=$('#heroImg');if(hero){const src=t?t.image||pic(t.shots[0]):pic(d.postmarketImages[0]);hero.src=src;hero.onclick=()=>zoom(src,hp)}
+ const last=$('#heroEnd');if(last){const src=pic(t.shots.at(-1));last.src=src;last.onclick=()=>zoom(src,hp)}
+ fillGallery('g-pre',d.premarketImages);fillGallery('g-post',d.postmarketImages)
+ const tl=d.tradeDelDia?[{src:pic(d.tradeDelDia.entryImage),label:'Entrada'},{src:pic(d.tradeDelDia.exitImage),label:'Hasta dónde llegó'}]:[]
+ for(const [id,k] of [['tddIn','entryImage'],['tddOut','exitImage']]){const im=document.getElementById(id);if(im){const src=pic(d.tradeDelDia[k]);im.src=src;im.onclick=()=>zoom(src,tl)}}
+}
+function editDay(date){
+ nav('edit:'+date,()=>editDay(date))
+ const d=local.days[date]||{},shots=[...(d.premarketImages||[])]
+ const sel=(id,opts,v)=>'<select id="'+id+'">'+opts.map(([val,txt])=>'<option value="'+val+'" '+(String(v||'').toLowerCase()===val?'selected':'')+'>'+txt+'</option>').join('')+'</select>'
+ const sideOpts=[['','—'],['compras','Compras'],['ventas','Ventas']]
+ popup('Plan del día · '+dateLabel(date),'<form class="fields planForm plan">'
+  +'<label>Sesgo'+sel('pBias',[['','—'],['compras','Compras'],['ventas','Ventas'],['neutral','Neutral']],d.bias)+'</label><label>Escenario que se dio'+sel('pPlayed',[['','Aún no'],['01','01'],['02','02'],['alt','Alternativo'],['ninguno','Ninguno']],d.scenarioPlayed)+'</label>'
+  +'<label class="wide">Lectura<textarea id="pRead" rows="3" placeholder="Mientras sostengamos… Watch: …">'+safe(d.premarket)+'</textarea></label>'
+  +'<label class="wide">Contexto · uno por renglón<textarea id="pContext" rows="3">'+safe(lines(d.context))+'</textarea></label>'
+  +scenarioKeys.map(([k,n])=>{const s=d[k]||{};return '<fieldset class="wide" data-sc="'+k+'"><legend>Escenario '+n+'</legend><label>Lado'+sel('s-side',sideOpts,s.side).replace('id="s-side"','name="side"')+'</label><label>Qué lo activa<textarea name="setup" rows="2">'+safe(s.setup)+'</textarea></label><label>Niveles (entrada, targets)<textarea name="levels" rows="2">'+safe(s.levels)+'</textarea></label><label>Por qué<input name="why" value="'+safe(s.why)+'"></label><label>Confluencias · separadas por coma<input name="confluences" value="'+safe((s.confluences||[]).join(', '))+'"></label></fieldset>'}).join('')
+  +'<label class="wide">Se invalida si<textarea id="pInv" rows="2">'+safe(d.invalidation)+'</textarea></label>'
+  +'<label class="wide">Niveles clave · uno por renglón<textarea id="pLevels" rows="4" placeholder="NQ 27,200 → POC del día: imán">'+safe(lines(d.keyLevels))+'</textarea></label>'
+  +'<label class="wide">Gamma<textarea id="pGex" rows="2">'+safe(d.gammaExposure)+'</textarea></label>'
+  +'<div class="wide legend">Capturas del premarket<div id="planShots"></div><div class="drop" tabindex="0"><span>'+photo+' Pega con Ctrl + V o arrastra aquí</span><button id="choosePlan" type="button">Elegir imágenes</button><input id="planPic" hidden type="file" accept="image/*" multiple></div></div>'
+  +'<label class="wide">Postmarket · cierre del día<textarea id="pPost" rows="3">'+safe(d.postmarket)+'</textarea></label>'
+  +'<button type="button" onclick="dayPlan(\''+date+'\')">Cancelar</button><button class="primary">Guardar plan</button></form>')
+ const draw=()=>{$('#planShots').innerHTML=gallery(shots,'g-edit',true);fillGallery('g-edit',shots);$('#planShots').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{shots.splice(+b.dataset.del,1);draw()})}
+ draw()
+ const add=async files=>{for(const f of files)if(f?.type.startsWith('image/'))try{shots.push(await shrink(f))}catch{};draw()}
+ $('#choosePlan').onclick=()=>$('#planPic').click();$('#planPic').onchange=e=>add([...e.target.files])
+ const form=modal.querySelector('form')
+ modal.onpaste=e=>{const f=[...e.clipboardData.files];if(f.length){e.preventDefault();add(f)}};modal.onclose=()=>{modal.onpaste=null}
+ form.ondragover=e=>e.preventDefault();form.ondrop=e=>{e.preventDefault();add([...e.dataTransfer.files])}
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const split=v=>v.split('\n').map(x=>x.trim()).filter(Boolean),next={...d}
+  const put=(k,v)=>{if(v&&(!Array.isArray(v)||v.length))next[k]=v;else delete next[k]}
+  put('bias',$('#pBias').value);put('scenarioPlayed',$('#pPlayed').value);put('premarket',$('#pRead').value.trim());put('context',split($('#pContext').value))
+  for(const fs of form.querySelectorAll('[data-sc]')){
+   const g=n=>fs.querySelector('[name='+n+']').value.trim(),s={...(d[fs.dataset.sc]||{}),side:g('side'),setup:g('setup'),levels:g('levels'),why:g('why'),confluences:g('confluences').split(',').map(x=>x.trim()).filter(Boolean)}
+   put(fs.dataset.sc,s.setup||s.levels?s:null)
+  }
+  put('invalidation',$('#pInv').value.trim());put('keyLevels',split($('#pLevels').value));put('gammaExposure',$('#pGex').value.trim());put('premarketImages',shots);put('postmarket',$('#pPost').value.trim())
+  local.days[date]=next
+  const ok=persist();render();dayPlan(date);toast(ok?'Plan guardado':'Solo en esta sesión')
+ }
+}
+const queueOf=kind=>project(-1).filter(t=>kind==='hoy'?t.date===end&&!t.feel?.trim():t.auto||setups[t.k]==='Sin clasificar'||!t.review).sort((a,b)=>(b.auto?1:0)-(a.auto?1:0)||(b.date+b.time).localeCompare(a.date+a.time))
+function quickReview(kind='todo',i=0){
+ nav('quick:'+kind,()=>quickReview(kind,i))
+ const q=queueOf(kind)
+ if(!q.length){popup('Revisión rápida','<p>No te queda nada por revisar. 🤝</p>');return}
+ i=Math.min(i,q.length-1);const t=q[i],end2=t.shots?.at(-1)
+ popup('Revisión rápida · '+(i+1)+' de '+q.length,'<div class="plan">'
+  +(t.image&&end2?'<div class="pair2"><figure><figcaption>Entrada</figcaption><img id="qIn" class="preview shot" alt="Entrada"></figure><figure><figcaption>Cómo terminó</figcaption><img id="qOut" class="preview shot" alt="Cierre"></figure></div>':t.image||end2?'<img id="qIn" class="preview shot" alt="Captura">':'')
+  +'<div class="qhead"><span><b class="'+(t.side==='Long'?'pos':'neg')+'">'+t.side+'</b> · '+safe(t.sym)+' · '+dateLabel(t.date)+' · '+t.time+' NY · '+safe(t.executions.map(e=>books()[e.account]?.name).join(' · '))+(t.auto?' · <span class="pill">automático</span>':'')+'</span><b class="'+sign(t.net)+'">'+money(t.net)+' · '+num(t.r)+'R</b></div>'
+  +(t.screen?.modeloPorque?'<div class="why"><b>Modelo detectado:</b> '+safe(t.screen.modeloPorque)+'</div>':'')
+  +'<form class="fields" id="add"><label>Modelo<select name="k">'+options(setups,t.k)+'</select></label><label>Escenario<select name="sc">'+options(scenarios,t.sc)+'</select></label>'
+  +'<div class="wide legend">Confluencias<div class="tags">'+chipHTML(new Set(t.ids))+'</div></div>'
+  +reviewInput(t.review)+errorInput(t.review===2?reasonOf(t):'')
+  +(on('feelings')?'<label class="wide">Sentimientos<textarea name="feel" rows="3" placeholder="Antes, durante y después: ¿cómo te sentiste?">'+safe(t.feel)+'</textarea></label>':'')
+  +'<button type="button" id="qSkip">Saltar</button><button class="primary">Guardar y siguiente</button></form>'
+  +'<div class="row" style="margin-top:10px"><button class="border" onclick="detail('+t.id+')">Abrir trade completo</button><span class="quiet">'+(t.note?safe(t.note).slice(0,90):'')+'</span></div></div>')
+ for(const [id,src] of [['qIn',t.image||pic(end2)],['qOut',pic(end2)]]){const im=document.getElementById(id);if(im){im.src=src;im.onclick=()=>zoom(src,tradePics(t))}}
+ $('#review').onchange=reviewToggle;reviewToggle()
+ $('#add .tags').onclick=e=>{const b=e.target.closest('[data-tag]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}
+ $('#qSkip').onclick=()=>{navBack=true;quickReview(kind,i+1<q.length?i+1:0)}
+ $('#add').onsubmit=e=>{
+  e.preventDefault()
+  const own=local.trades.find(x=>x.id===t.id),f=e.target.elements
+  own.k=+f.k.value;own.sc=+f.sc.value;own.ids=[...new Set([...chosenTags(),...(own.ids||[]).filter(n=>local.hidden[2].includes(n))])]
+  own.review=+f.review.value;own.reason=own.review===2?f.reason.value.trim():'';if(f.feel)own.feel=f.feel.value.trim()
+  delete own.auto;delete local.reviews[t.id];delete local.reasons[t.id]
+  const ok=persist();render();toast(ok?'Guardado':'Solo en esta sesión')
+  navBack=true;quickReview(kind,i)
+ }
+}
+function reminders(){const b=$('#bell'),n=mode?0:reminderItems().length;if(b){b.hidden=!n;b.querySelector('em').textContent=n}return ''}
+function pendientes(){nav('pend',pendientes);const out=reminderItems();popup('Pendientes',out.length?out.map(([t,s,b,f])=>'<div class="pendRow"><div><b>'+t+'</b><small>'+s+'</small></div><button class="border" onclick="'+f+'">'+b+'</button></div>').join(''):'<p>Todo al día.</p>')}
+function reminderItems(){
+ if(mode)return []
+ const today=local.trades.filter(t=>t.mode===0&&t.date===end),out=[]
+ const nofeel=today.filter(t=>!t.feel?.trim()),auto=local.trades.filter(t=>t.auto&&t.mode===0)
+ if(on('feelings')&&nofeel.length)out.push(['¿Cómo te sentiste hoy?',nofeel.length+(nofeel.length===1?' trade de hoy no tiene sentimientos.':' trades de hoy no tienen sentimientos.'),'Agregar',"quickReview('hoy')"])
+ const pend=queueOf('todo')
+ if(pend.length)out.push(['Revisión rápida',(auto.length?auto.length+(auto.length===1?' automático':' automáticos')+' por revisar · ':'')+pend.length+(pend.length===1?' trade sin clasificar o sin revisar.':' trades sin clasificar o sin revisar.'),'Revisar',"quickReview()"])
+ const recent=Object.keys(local.days).filter(x=>x<=end&&x>=iso(MS-4*DAY)&&local.days[x]?.tradeDelDia).sort().at(-1)
+ if(on('plan')&&recent&&!tddTook(local.days[recent].tradeDelDia)){const t=local.days[recent].tradeDelDia,r=tddR(t);out.push(['Oportunidad perdida · '+dateLabel(recent),'Se dio '+safe(t.escenario?'el escenario '+t.escenario:'tu plan')+' y no lo tomaste'+(r!=null?' · daba '+num(r)+'R':'')+'.','Ver',"dayPlan('"+recent+"')"])}
+ if(on('plan')&&!hasPlan(end)&&![0,6].includes(new Date(end).getUTCDay()))out.push(['Plan del día','Todavía no hay premarket para hoy.','Escribir','editDay(\''+end+'\')'])
+ return out
+}
+function planWeek(){
+ if(mode||!(on('plan')||on('feelings')||on('screen')))return ''
+ const days=[...Array(7)].map((_,i)=>iso(weekStart+i*DAY)),trades=local.trades.filter(t=>t.mode===0&&days.includes(t.date)),cells=[]
+ if(on('plan')){
+  const planned=days.filter(hasPlan),closed=planned.filter(x=>['01','02','alt'].includes(String(local.days[x].scenarioPlayed||'').toLowerCase()))
+  const taken=closed.filter(x=>{const n={'01':0,'02':1,'alt':2}[String(local.days[x].scenarioPlayed).toLowerCase()];return trades.some(t=>t.date===x&&t.sc===n)})
+  const m=missed(days)
+  cells.push(metric('Plan del día',planned.length+' días','con premarket'),metric('Escenario que se dio',closed.length+' días',taken.length+' tomados según tu plan'),metric('Oportunidades perdidas',m.lost.length+(m.total?' de '+m.total:''),m.lost.length?'Dejaste '+num(m.r)+'R del trade del día':'Tomaste todos los trades del día',m.lost.length?'neg':''))
+ }
+ if(on('feelings'))cells.push(metric('Sentimientos',trades.length?Math.round(100*trades.filter(t=>t.feel?.trim()).length/trades.length)+'%':'—','de '+trades.length+' trades con su caja'))
+ if(on('screen')){const a=trades.filter(t=>t.auto);cells.push(metric('Por revisar',a.length,'trades automáticos'))}
+ return '<section class="panel full"><div class="heading"><h2>Plan y hábitos</h2><small>'+weekText(weekStart)+' · todas las cuentas</small></div><div class="trio">'+cells.join('')+'</div><p class="caption">«Tomados según tu plan» cuenta los días en que el escenario que se dio coincide con el escenario de alguno de tus trades.</p></section>'
 }
 function analysisDoc(){
  return ['Analiza este diario de MINIC. Separa resultados, ejecución y disciplina. Usa solo los datos adjuntos. Indica tamaño de muestra y cita fechas de los trades. Calcula R media por modelo y R fuera de plan. Señala qué no se puede concluir. Termina con una pregunta de revisión.','Cada fila es una decisión en el ámbito seleccionado. Para varias ejecuciones, R = suma de netos dividida por suma de riesgos iniciales. Sin revisar no equivale a mala disciplina. Los escenarios y las confluencias son etiquetas personalizadas. No asumas que fue un error.','Modo: '+(mode?'Backtest':'Real')+' · '+(weekly()?weekText(weekStart):range?range+' días':'Todo')+' · '+rows.length+' decisiones. Hora de Nueva York.','Fecha | Hora | Activo | Lado | Modelo | Escenario | Confluencias | Disciplina | Error principal | Ejecuciones | R neta',...rows.map(t=>[t.date,t.time,t.sym,t.side,setups[t.k],scenarios[t.sc],tagNames(t).join(', ')||'—',reviewLabels[t.review],t.review===2?reasonOf(t):'—',t.legs.length,Number(t.r.toFixed(4))].join(' | '))].join('\n')
@@ -1205,15 +1559,23 @@ function downloadDoc(){let a=document.createElement('a');a.href=URL.createObject
 function copyText(text,button){const ok=disk('clip',JSON.stringify({text}));if(button)button.textContent=ok?'Copiado':'Selecciona y pulsa Ctrl + C'}
 const aiMessage=()=>'Lee el archivo "'+disk('folder')+'\\INSTRUCCIONES-IA.md" y sigue esas instrucciones para ayudarme con mi journal de trading.'
 function ai(){
- popup('Usar con IA','<h3>Que tu IA registre y edite tus trades</h3><p>Sirve cualquier IA que corra en tu computadora y pueda abrir archivos: Claude, Codex, ChatGPT de escritorio, OpenCode, Cursor… Copia este mensaje y pégaselo. Después pídele, por ejemplo, «registra mi trade de hoy, la captura está en el escritorio»: te preguntará lo que falte.</p><textarea id="aimsg" readonly rows="4"></textarea><div class="row" style="margin-top:10px"><button class="border" onclick="openFolder()">Ver carpeta</button><button class="primary" id="copyMsg">'+icon('copy')+'Copiar mensaje</button></div><p class="quiet">La IA puede ver y cambiar todo tu journal, incluidos los dólares. Cada cambio queda en Respaldos y la app se actualiza sola.</p><h3 style="margin-top:22px">Copiar para analizar</h3><p>Para IAs en el navegador (ChatGPT, claude.ai…). Incluye instrucciones y las operaciones del periodo seleccionado. Capturas, notas, planes y dólares se quedan fuera.</p><textarea id="doc" readonly rows="6"></textarea><div class="row" style="margin-top:14px">'+btn('Descargar .txt','downloadDoc()')+'<button class="primary" id="copy">'+icon('copy')+'Copiar todo</button></div>')
- $('#aimsg').value=aiMessage();$('#copyMsg').onclick=e=>copyText($('#aimsg').value,e.currentTarget)
+ popup('Para IA','<h3>Controlar el journal desde tu PC</h3><p>Elige una tarea y pega el mensaje en Claude, Codex u otra IA con acceso a tus archivos.</p><label>Tarea<select id="aiTask"><option value="">Control general</option><option>Registra un trade con captura y déjalo por revisar.</option><option>Actualiza una cuenta o sesión, su balance inicial y sus movimientos.</option><option>Completa el plan del día y los escenarios.</option><option>Edita mis modelos, confluencias o ajustes.</option><option>Revisa duplicados sin borrar nada y compara las capturas.</option><option>Analiza mi semana por horario, ejecución y modelo.</option><option>Configura mis reglas de fondeo y el dashboard.</option></select></label><textarea id="aimsg" readonly rows="4"></textarea><div class="row" style="margin-top:10px"><button class="border" onclick="openFolder()">Ver carpeta</button><button class="primary" id="copyMsg">'+icon('copy')+'Copiar mensaje</button></div><p class="quiet">La IA puede ver y cambiar todo tu journal, incluidos los dólares. Cada cambio queda en Respaldos y la app se actualiza sola.</p><h3 style="margin-top:22px">Copiar para analizar</h3><p>Para IAs en el navegador (ChatGPT, claude.ai…). Incluye instrucciones y las operaciones del periodo seleccionado. Capturas, notas, planes y dólares se quedan fuera.</p><textarea id="doc" readonly rows="6"></textarea><div class="row" style="margin-top:14px">'+btn('Descargar .txt','downloadDoc()')+'<button class="primary" id="copy">'+icon('copy')+'Copiar todo</button></div>')
+ const log=stored('externalLog',[]),keys=disk('list')||[]
+ if(log.length){
+  modal.insertAdjacentHTML('beforeend','<details class="report"><summary>Actividad externa · '+log.length+'</summary><small>Ediciones detectadas con la app abierta. Restaurar reemplaza todo el journal por el estado anterior a ese cambio.</small>'+log.map((e,i)=>'<div class="row item"><span>'+safe(e.summary)+'<br><small>'+safe(new Date(e.created).toLocaleString('es-MX'))+'</small></span><button data-log="'+i+'" '+(keys.includes(e.key)?'':'disabled')+'>'+(keys.includes(e.key)?'Restaurar anterior':'Copia vencida')+'</button></div>').join('')+'</details>')
+  for(const b of modal.querySelectorAll('[data-log]'))b.onclick=()=>{const entry=disk('read',log[b.dataset.log].key);if(entry)restorePreview(entry)}
+ }
+ $('#aiTask').onchange=()=>{$('#aimsg').value=aiMessage()+' '+($('#aiTask').value||'Ayúdame a gestionar trades, cuentas, sesiones, planes, catálogos y ajustes según te lo pida.')+' Confirma los cambios conmigo antes de guardar.'}
+ $('#aiTask').onchange();$('#copyMsg').onclick=e=>copyText($('#aimsg').value,e.currentTarget)
  $('#doc').value=analysisDoc();$('#copy').onclick=e=>copyText($('#doc').value,e.currentTarget)
 }
 function openFolder(){if(!disk('open-folder'))alert('Tu journal está en:\n'+disk('folder'))}
 
 // ── Compartir trade ── tarjeta (imagen) + texto, con casillas; .minic lleva todo para importarlo en otro journal.
-const shareFields=[['conf','Confluencias',1],['note','Notas',1],['model','Modelo',0],['scenario','Escenario',0],['review','Ejecución',0],['usd','Dólares',0]]
-function shareOpts(){let o={};try{o=JSON.parse(localStorage.getItem('minic-share')||'{}')}catch{};return Object.fromEntries(shareFields.map(([k,,d])=>[k,o[k]??!!d]))}
+const shareFields=[['conf','Confluencias',1],['note','Notas',0],['model','Modelo',0],['scenario','Escenario',0],['review','Ejecución',0],['usd','Dólares',0]]
+function shareOpts(){let o={};try{o=JSON.parse(localStorage.getItem('minic-share')||'{}')}catch{};return {...Object.fromEntries(shareFields.map(([k,,d])=>[k,o[k]??!!d])),style:o.style||'result',img:o.img||'end'}}
+let shareCustom=null
+function sharePics(t,o){if(o.img==='custom'&&shareCustom)return [{src:shareCustom,label:'Mi imagen'}];const ps=tradePics(t);if(!ps.length||o.img==='none')return [];return [o.img==='entry'?ps[0]:ps.at(-1)]}
 function shareLines(t,o){
  const lines=[]
  if(o.model)lines.push(['Modelo',setups[t.k]])
@@ -1225,42 +1587,6 @@ function shareLines(t,o){
 }
 const shareResult=(t,o)=>(t.r>=0?'+':'−')+Math.abs(t.r).toFixed(2)+'R'+(o.usd?' · '+money(t.net):'')
 function shareText(t,o){return [t.sym+' · '+t.side+' · '+shareResult(t,o),dateLabel(t.date)+' · '+t.time+' NY',...shareLines(t,o).map(([k,v])=>k+': '+v)].join('\n')}
-async function shareCard(t,o){
- await document.fonts.load('600 40px Inter')
- const W=1080,P=56,c=document.createElement('canvas'),x=c.getContext('2d')
- let img=null
- if(t.image){img=new Image();img.src=t.image;await img.decode().catch(()=>img=null)}
- const iw=W-2*P,ih=img?Math.min(Math.round(img.height*iw/img.width),1100):0
- const wrap=(text,font,max)=>{x.font=font;const out=[];for(const para of String(text).split('\n')){let line='';for(const w of para.split(' ')){const test=line?line+' '+w:w;if(x.measureText(test).width>max&&line){out.push(line);line=w}else line=test}out.push(line)}return out}
- const rows=shareLines(t,o).map(([k,v])=>[k,wrap(v,'500 30px Inter',iw)])
- const H=P+60+44+30+(img?ih+40:0)+rows.reduce((s,[,l])=>s+34+l.length*42+18,0)+70
- c.width=W;c.height=H
- x.fillStyle='#100b0d';x.fillRect(0,0,W,H)
- const g=x.createRadialGradient(W,0,0,W,0,W*.9);g.addColorStop(0,'#d4233555');g.addColorStop(1,'#d4233500');x.fillStyle=g;x.fillRect(0,0,W,H)
- let y=P+48
- x.fillStyle='#fff';x.font='700 52px Inter';x.textBaseline='alphabetic';x.fillText(t.sym+' · '+t.side,P,y)
- x.fillStyle=t.r>=0?'#4fd1a5':'#ff6b7a';x.font='700 52px Inter';x.textAlign='right';x.fillText(shareResult(t,o),W-P,y);x.textAlign='left'
- y+=48;x.fillStyle='#b9b0b3';x.font='500 28px Inter';x.fillText(dateLabel(t.date)+' · '+t.time+' NY',P,y)
- y+=36
- if(img){x.save();x.beginPath();x.roundRect(P,y,iw,ih,18);x.clip();x.fillStyle='#000';x.fillRect(P,y,iw,ih);const s=Math.min(iw/img.width,ih/img.height),dw=img.width*s,dh=img.height*s;x.drawImage(img,P+(iw-dw)/2,y+(ih-dh)/2,dw,dh);x.restore();y+=ih+40}
- for(const [k,l] of rows){x.fillStyle='#8f8589';x.font='600 24px Inter';x.fillText(k.toUpperCase(),P,y+24);y+=34;x.fillStyle='#fff';x.font='500 30px Inter';for(const s of l){y+=42;x.fillText(s,P,y-8)}y+=18}
- x.fillStyle='#8f8589';x.font='600 24px Inter';x.fillText('MINIC Journal',P,H-36)
- return c.toDataURL('image/png')
-}
-async function share(id){
- const t=all.find(t=>t.id===id);if(!t)return
- const o=shareOpts()
- popup('Compartir trade','<p>Siempre van la captura, el activo, la dirección, la fecha y el resultado en R. Elige qué más incluir.</p><div id="shareOpts" style="display:flex;flex-wrap:wrap;gap:10px 18px;margin:6px 0 14px">'+shareFields.map(([k,label])=>'<label class="toggle"><input type="checkbox" data-k="'+k+'" '+(o[k]?'checked':'')+'>'+label+'</label>').join('')+'</div><img class="preview shot" id="sharePreview" alt="Vista previa de la tarjeta"><div class="chooseRow"><button class="primary" id="copyAll">'+icon('copy')+'Copiar todo</button><button id="copyImg">Copiar imagen</button><button id="copyTxt">Copiar texto</button></div><button class="border" id="saveMinic" style="margin-top:10px;width:100%">Guardar para importar (.minic)</button><p class="quiet">Copiar todo = imagen y texto. Pégalo con Ctrl + V en Discord, WhatsApp, etc. El .minic lleva todo (captura, modelo, notas, dólares) para abrirlo en otro MINIC Journal.</p>')
- let png=''
- const refresh=async()=>{const now=shareOpts();png=await shareCard(t,now);$('#sharePreview').src=png}
- $('#shareOpts').onchange=e=>{const cur=shareOpts();cur[e.target.dataset.k]=e.target.checked;localStorage.setItem('minic-share',JSON.stringify(cur));refresh()}
- const done=(b,ok)=>{const old=b.textContent;b.textContent=ok?'Copiado':'No se pudo copiar';setTimeout(()=>b.textContent=old,1600)}
- $('#copyAll').onclick=e=>done(e.currentTarget,disk('clip',JSON.stringify({png,text:shareText(t,shareOpts())})))
- $('#copyImg').onclick=e=>done(e.currentTarget,disk('clip',JSON.stringify({png})))
- $('#copyTxt').onclick=e=>done(e.currentTarget,disk('clip',JSON.stringify({text:shareText(t,shareOpts())})))
- $('#saveMinic').onclick=()=>saveMinic(t)
- await refresh()
-}
 function saveMinic(t){
  const entry={format:'MINIC-trade-v1',created:new Date().toISOString(),trade:{date:t.date,time:t.time,seconds:t.seconds||'00',sym:t.sym,side:t.side,risk:t.risk,net:t.net,r:Number(t.r.toFixed(4)),model:setups[t.k],scenario:scenarios[t.sc],confluences:tagNames(t),review:t.review,reason:t.review===2?reasonOf(t):'',note:t.note||'',image:t.image||''}}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(entry)],{type:'application/json'}))
@@ -1274,7 +1600,7 @@ async function openShared(f){
   if(e.format!=='MINIC-trade-v1'||!s||!/^\d{4}-\d\d-\d\d$/.test(s.date)||!/^\d\d:\d\d$/.test(s.time)||!['Long','Short'].includes(s.side)||!(+s.risk>0)||!Number.isFinite(+s.net))throw Error()
  }catch{alert('El archivo no es un trade compartido válido de MINIC Journal.');return}
  const list=books()
- popup('Importar trade compartido','<p><b>'+safe(s.sym)+' · '+s.side+'</b> · '+safe(dateLabel(s.date))+' · '+s.time+' NY · '+num(s.net/s.risk)+'R</p><form class="fields"><label class="wide">¿A qué '+(mode?'sesión':'cuenta')+' lo agrego?<select id="sharedDest">'+list.map((a,i)=>'<option value="'+i+'">'+safe(a.name)+'</option>').join('')+'<option value="new">+ Crear '+(mode?'sesión':'cuenta')+' nueva</option></select></label><label class="wide" id="newWrap" hidden>Nombre<input id="newName" maxlength="38" value="Compartidos"></label><p class="quiet wide">Consejo: usa una cuenta aparte (por ejemplo «Alumnos») para que no se mezcle con tus estadísticas.</p><button class="primary wide">Importar</button></form>')
+ popup('Importar trade compartido','<p><b>'+safe(s.sym)+' · '+s.side+'</b> · '+safe(dateLabel(s.date))+' · '+s.time+' NY · '+num(s.net/s.risk)+'R</p><form class="fields"><label class="wide">¿A qué '+(mode?'sesión':'cuenta')+' lo agrego?<select id="sharedDest">'+list.map((a,i)=>a.archived?'':'<option value="'+i+'">'+safe(a.name)+'</option>').join('')+'<option value="new">+ Crear '+(mode?'sesión':'cuenta')+' nueva</option></select></label><label class="wide" id="newWrap" hidden>Nombre<input id="newName" maxlength="38" value="Compartidos"></label><p class="quiet wide">Consejo: usa una cuenta aparte (por ejemplo «Alumnos») para que no se mezcle con tus estadísticas.</p><button class="primary wide">Importar</button></form>')
  $('#sharedDest').onchange=e=>$('#newWrap').hidden=e.target.value!=='new'
  $('dialog form').onsubmit=e=>{
   e.preventDefault()
@@ -1301,11 +1627,13 @@ async function checkUpdates(){
   $('#doUpdate').onclick=async e=>{e.currentTarget.disabled=true;$('#updState').textContent='Descargando…';try{await updates.install();$('#updState').textContent='Instalando…'}catch(err){$('#updState').textContent=String(err.message||err).replace(/^Error invoking remote method '[^']+': (Error: )?/,'');e.currentTarget.disabled=false}}
  }catch{$('#upd').textContent='No se pudo conectar con GitHub. Revisa tu internet o descarga el instalador desde github.com/maurypoter/minic-journal.'}
 }
+journalEvents.review?.(()=>{if(modal.open)modal.close();quickReview()})
 journalEvents.progress(p=>{const el=$('#updState');if(el)el.textContent='Descargando… '+Math.round(p*100)+'%'})
 
 // ── Cambios hechos fuera de la app (tu IA) ── se recarga sola; si hay una ventana abierta, espera a que la cierres.
 let pendingExternal=null
 journalEvents.changed(info=>{
+ if(info.event)remember('externalLog',[info.event,...stored('externalLog',[])].slice(0,12))
  if(info.error)alert('Tu IA dejó journal.json con un error de formato. Ese archivo quedó en la carpeta respaldos y volvió la última versión buena.')
  const apply=()=>{sessionStorage.setItem('minic-note',info.error?'':'Tu IA actualizó el journal');location.reload()}
  if(modal.open||pref.open){pendingExternal=apply;toast('Tu IA cambió el journal. Se aplica al cerrar esta ventana.')}else apply()
