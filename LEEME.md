@@ -12,6 +12,7 @@ Abre **Instalar-MINIC-Journal.exe** y acepta la instalación para tu usuario. Se
 6. En el resumen del día o dentro de un trade, Compartir crea una tarjeta (imagen y texto) y un archivo .minic para importarlo en otro MINIC Journal.
 
 ## Novedades 1.2
+- Ajustes → Secciones → «El día empieza a las 6:00 pm NY» (prendido de entrada): lo operado desde las 6:00 pm NY cuenta para el día siguiente al registrar o importar. La fecha de cualquier trade se puede cambiar a mano en Editar.
 - Ajustes → Resumen ordena bloques y elige tres métricas junto al resultado. Usa «…» para elegir fechas. Pasa el cursor por un día para ver sus trades.
 - Cuentas → Evolución muestra el capital por cierre y movimiento. El margen de fondeo es orientativo y usa netos del ciclo sin fluctuaciones intratrade ni ajustes de la firma. Los retiros del ciclo en Fondeo son informativos. Para mover el saldo registra el retiro en Editar.
 - Análisis → Ejecución agrupa por hora, orden, resultado anterior, confluencias y calificación. Operaciones busca dentro del periodo.

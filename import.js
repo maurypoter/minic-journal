@@ -174,7 +174,7 @@ function importMap(data,xlsx){
     copies.set(key,(copies.get(key)||0)+1)
     const sourceKey=key+'#'+copies.get(key)
     if(known.has(sourceKey)){duplicates++;return}
-    result.push({sourceKey,date:day,time:second.slice(0,5),seconds:second.slice(-2),sym,side,mode,note:'',review:0,k:4,sc:4,ids:[],executions:[{account:dest,risk:size,net}]})
+    result.push({sourceKey,date:tradeDay(day,second.slice(0,5)),time:second.slice(0,5),seconds:second.slice(-2),sym,side,mode,note:'',review:0,k:4,sc:4,ids:[],executions:[{account:dest,risk:size,net}]})
    }catch(e){warnings.push('Fila '+(index+j+2)+' · '+e.message)}
   })
   $('#sample').innerHTML=result.map((t,i)=>'<label class="importRow"><input type="checkbox" checked value="'+i+'"><span>'+safe(t.sym)+' · '+t.side+'<small>'+t.date+' · '+t.time+' NY</small></span><strong class="'+sign(t.executions[0].net)+'">'+money(t.executions[0].net)+'<small>Riesgo '+usd(t.executions[0].risk)+'</small></strong></label>').join('')+warnings.slice(0,30).map(w=>'<p>'+safe(w)+'</p>').join('')

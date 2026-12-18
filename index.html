@@ -293,6 +293,7 @@ html[data-skin=solid] #sky{display:none}
 </footer>
 </main><dialog id="preferences"></dialog><dialog id="modal"></dialog><div id="toast" hidden></div>
 <script src="studio.js"></script><script>
+const nowNY=()=>new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'})
 const $=s=>document.querySelector(s),modal=$('#modal'),nyDate=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'}),monthOf=d=>(+d.slice(0,4)-2026)*12+Number(d.slice(5,7))-1,DAY=86400000,ACCENT='#ff4a49',UP='#61dbab',DOWN='#ff7985';
 let end=nyDate(),MS=Date.parse(end)
 function rollDate(){
@@ -610,6 +611,9 @@ local.reasons??={}
 local.features??={}
 local.days??={}
 const on=k=>!!local.features[k]
+// Día de trading: con dayStart 18, lo operado desde las 6:00 pm NY cuenta para el día siguiente (como CME y las cuentas de fondeo).
+local.dayStart??=18
+const tradeDay=(date,time)=>local.dayStart&&time>=String(local.dayStart).padStart(2,'0')+':00'?new Date(Date.parse(date)+DAY).toISOString().slice(0,10):date
 const picCache=new Map()
 function pic(ref){if(!ref)return '';if(ref.startsWith('data:'))return ref;if(!picCache.has(ref))picCache.set(ref,disk('img',ref)||'');return picCache.get(ref)}
 function zoom(src,list){
@@ -807,8 +811,9 @@ function manage(k=0){
 }
 const sectionInfo=[['plan','Plan del día','Premarket con escenarios, niveles y capturas; al cierre, qué escenario se dio. Para quien planea antes de operar.'],['feelings','Sentimientos','Una caja por trade: cómo te sentiste antes, durante y después. Te recuerda los trades de hoy que no la tengan.'],['screen','Datos de pantalla','Frames y datos que agrega tu IA desde tus grabaciones (MAE, MFE, order flow) y trades automáticos por revisar.']]
 function sections(nav){
- showSettings('Personalizar',nav+sectionInfo.map(([k,t,d])=>'<label class="toggle" style="align-items:flex-start"><input type="checkbox" data-f="'+k+'" '+(on(k)?'checked':'')+'><span><b>'+t+'</b><small style="display:block;margin-top:4px">'+d+'</small></span></label>').join('')+'<p class="quiet">Apagar una sección solo la oculta: sus datos se conservan.</p>')
+ showSettings('Personalizar',nav+'<label class="toggle" style="align-items:flex-start"><input type="checkbox" id="dayStart" '+(local.dayStart?'checked':'')+'><span><b>El día empieza a las 6:00 pm NY</b><small style="display:block;margin-top:4px">Como las cuentas de fondeo: un trade de Asia (desde las 6:00 pm NY) cuenta para el día siguiente al registrarlo o importarlo. La fecha siempre se puede cambiar a mano. No mueve los trades ya guardados.</small></span></label>'+sectionInfo.map(([k,t,d])=>'<label class="toggle" style="align-items:flex-start"><input type="checkbox" data-f="'+k+'" '+(on(k)?'checked':'')+'><span><b>'+t+'</b><small style="display:block;margin-top:4px">'+d+'</small></span></label>').join('')+'<p class="quiet">Apagar una sección solo la oculta: sus datos se conservan.</p>')
  pref.querySelectorAll('[data-f]').forEach(c=>c.onchange=()=>{local.features[c.dataset.f]=c.checked;saveSettings();render()})
+ $('#dayStart').onchange=e=>{local.dayStart=e.target.checked?18:0;saveSettings()}
 }
 function editName(k,i=-1){
  const list=catalogs[k],noun=['modelo','escenario','confluencia'][k]
@@ -1323,8 +1328,8 @@ function tradeForm(id){
  keepAccounts=new Set(old?.executions.map(e=>e.account)||[])
  popup((old?'Editar operación · ':'Registrar trade · ')+(mode?'Backtest':'Real'),`<div class="row"><strong class="quiet" style="overflow-wrap:anywhere">${consolidated()?allName():safe(current().name)}</strong><button type="button" class="config" onclick="manage()">${icon('tune')}Personalizar</button></div><form class="fields" id="add">
  ${replicaControls()}<div class="four wide">
-  <label>Fecha<input required type="date" min="1970-01-01" max="${end}" value="${end}" name="date"></label>
-  <label>Hora NY<input required type="time" name="time" value="${new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'})}"></label>
+  <label>Fecha<input required type="date" min="1970-01-01" value="${tradeDay(end,nowNY())}" name="date"></label>
+  <label>Hora NY<input required type="time" name="time" value="${nowNY()}"></label>
   <label>Activo<select name="sym"><option>NQ</option><option>MNQ</option><option>ES</option><option>MES</option></select></label>
   <label>Dirección<select name="side"><option>Long</option><option>Short</option></select></label>
  </div>

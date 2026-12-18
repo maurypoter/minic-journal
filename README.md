@@ -22,6 +22,7 @@ Abre un trade (o el resumen del día) → **Compartir**. Ahora es un estudio par
 | ![Estudio para compartir un trade](capturas/compartir.jpg) | ![Galería de fondos](capturas/fondos.jpg) |
 
 ### También nuevo
+- **Día de trading como en fondeo** (1.2.1): un trade desde las **6:00 pm NY** (sesión de Asia) se registra e importa como del **día siguiente**, igual que lo cuentan las cuentas de fondeo. Se apaga en Ajustes → Secciones, y la fecha de cualquier trade (nuevo o ya guardado) se puede cambiar a mano.
 - **Cuentas con saldo**: balance inicial, depósitos y retiros, saldo total y **evolución del capital**; reglas de fondeo con drawdown estático, por cierres o fin de día.
 - **Resumen configurable**: ordena los bloques, elige tres métricas, rango de fechas propio («…») y pasa el cursor por un día para ver sus trades.
 - **Análisis → Ejecución**: por hora, orden, resultado anterior, confluencias y calificación. Búsqueda en Operaciones.

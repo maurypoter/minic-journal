@@ -1,7 +1,7 @@
 {
   "name":"minic-journal",
   "productName":"MINIC Journal",
-  "version":"1.2.0",
+  "version":"1.2.1",
   "private":true,
   "license":"MIT",
   "main":"main.js",
